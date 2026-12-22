@@ -1072,6 +1072,364 @@
       color: var(--text-primary) !important;
       opacity: 1 !important;
     }
+
+    /* Help Modal */
+    .help-modal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: rgba(5, 5, 5, 0.84);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.25s ease, visibility 0.25s ease;
+    }
+
+    .help-modal-overlay.active {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    .help-modal {
+      width: 100%;
+      max-width: 680px;
+      max-height: min(90vh, 90dvh);
+      background: linear-gradient(145deg, #171717 0%, #0d0d0d 100%);
+      border: 1px solid var(--border-light);
+      border-radius: 18px;
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(255, 107, 0, 0.14), 0 8px 36px rgba(255, 107, 0, 0.15);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      position: relative;
+      transform: translateY(18px) scale(0.97);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .help-modal::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent 5%, #ff6b00 35%, #ff9500 65%, transparent 95%);
+      opacity: 0.9;
+      pointer-events: none;
+    }
+
+    .help-modal-overlay.active .help-modal {
+      transform: translateY(0) scale(1);
+    }
+
+    .help-modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 20px 24px;
+      border-bottom: 1px solid var(--border-color);
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    .help-modal-title-group {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .help-modal-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: rgba(255, 107, 0, 0.12);
+      border: 1px solid rgba(255, 107, 0, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 0 18px rgba(255, 107, 0, 0.18);
+    }
+
+    .help-modal-icon svg {
+      width: 22px;
+      height: 22px;
+      fill: #ff9500;
+    }
+
+    .help-modal-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.25;
+      margin: 0;
+    }
+
+    .help-modal-subtitle {
+      font-size: 0.85rem;
+      color: rgba(255, 255, 255, 0.68);
+      margin-top: 2px;
+      line-height: 1.35;
+    }
+
+    .help-modal-close {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      color: rgba(255, 255, 255, 0.8);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: all 0.2s ease;
+    }
+
+    .help-modal-close:hover,
+    .help-modal-close:focus-visible {
+      border-color: #ff9500;
+      color: var(--text-primary);
+      background: rgba(255, 107, 0, 0.14);
+      outline: none;
+    }
+
+    .help-modal-close svg {
+      width: 18px;
+      height: 18px;
+      fill: currentColor;
+    }
+
+    .help-modal-body {
+      padding: 22px 24px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .help-block {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 18px;
+    }
+
+    .help-block-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .help-block-badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(255, 107, 0, 0.14);
+      border: 1px solid rgba(255, 107, 0, 0.35);
+      color: #ff9500;
+      flex-shrink: 0;
+    }
+
+    .help-block-title {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .help-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .help-step-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 12px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .help-step-num {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--gradient-accent);
+      color: var(--text-primary);
+      font-weight: 700;
+      font-size: 0.85rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 2px 10px rgba(255, 107, 0, 0.35);
+      margin-top: 1px;
+    }
+
+    .help-step-text h4 {
+      font-size: 0.94rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 3px;
+    }
+
+    .help-step-text p {
+      font-size: 0.86rem;
+      color: rgba(255, 255, 255, 0.76);
+      line-height: 1.45;
+    }
+
+    .help-step-text a {
+      color: #ff9500;
+      font-weight: 600;
+      text-decoration: underline;
+    }
+
+    .help-step-text a:hover {
+      opacity: 0.85;
+    }
+
+    .help-step-text code {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 5px;
+      padding: 1px 6px;
+      font-family: 'Consolas', 'Monaco', monospace;
+      font-size: 0.82em;
+      color: #ffaa44;
+    }
+
+    .help-url-box {
+      margin-top: 12px;
+      background: #0b0b0b;
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .help-url-code {
+      font-family: 'Consolas', 'Monaco', monospace;
+      font-size: 0.8rem;
+      color: #ffaa44;
+      word-break: break-all;
+      line-height: 1.4;
+      min-width: 0;
+    }
+
+    .help-copy-btn {
+      padding: 7px 12px;
+      border-radius: 7px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      color: var(--text-primary);
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: all 0.2s ease;
+    }
+
+    .help-copy-btn:hover {
+      border-color: #ff9500;
+      background: rgba(255, 107, 0, 0.14);
+    }
+
+    .help-tip {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 9px;
+      background: rgba(255, 107, 0, 0.08);
+      border: 1px solid rgba(255, 107, 0, 0.25);
+      font-size: 0.82rem;
+      color: rgba(255, 255, 255, 0.84);
+      line-height: 1.45;
+    }
+
+    .help-tip strong {
+      color: #ff9500;
+    }
+
+    .help-modal-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 16px 24px;
+      border-top: 1px solid var(--border-color);
+      background: rgba(255, 255, 255, 0.02);
+      flex-wrap: wrap;
+    }
+
+    .help-modal-note {
+      font-size: 0.8rem;
+      color: rgba(255, 255, 255, 0.62);
+    }
+
+    .help-modal-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-left: auto;
+    }
+
+    .help-modal-actions .btn {
+      min-width: 130px;
+      padding: 10px 18px;
+      font-size: 0.86rem;
+    }
+
+    @media (max-width: 600px) {
+      .help-modal-overlay {
+        padding: 12px;
+      }
+
+      .help-modal-header,
+      .help-modal-body,
+      .help-modal-footer {
+        padding: 16px;
+      }
+
+      .help-url-box {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .help-modal-footer {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .help-modal-actions {
+        width: 100%;
+        margin-left: 0;
+        flex-direction: column;
+      }
+
+      .help-modal-actions .btn {
+        width: 100%;
+      }
+    }
   </style>
 </head>
 <body>
@@ -1137,7 +1495,7 @@
     <footer class="footer">
       <div class="footer-links">
         <a href="https://github.com/Regirako/Magnet2URL" target="_blank">GitHub</a>
-        <a href="#" onclick="showHelp()">Como usar</a>
+        <a href="#como-usar" onclick="return showHelp(event)">Como usar</a>
         <a href="#" onclick="toggleMusic()" id="musicFooterBtn">Parar música</a>
       </div>
       <div>
@@ -1197,6 +1555,93 @@
         </div>
       </div>
     </aside>
+  </div>
+
+  <!-- Help Modal -->
+  <div class="help-modal-overlay" id="helpModal" role="dialog" aria-modal="true" aria-labelledby="helpModalTitle" aria-hidden="true">
+    <div class="help-modal">
+      <div class="help-modal-header">
+        <div class="help-modal-title-group">
+          <div class="help-modal-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              <path d="M11,18H13V16H11V18M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M12,20C7.59,20 4,16.41 4,12C4,7.59 7.59,4 12,4C16.41,4 20,7.59 20,12C20,16.41 16.41,20 12,20M12,6A4,4 0 0,0 8,10H10A2,2 0 0,1 12,8A2,2 0 0,1 14,10C14,12 11,11.75 11,15H13C13,12.75 16,12.5 16,10A4,4 0 0,0 12,6Z"/>
+            </svg>
+          </div>
+          <div>
+            <h2 class="help-modal-title" id="helpModalTitle">Central de Ajuda • Magnet2URL</h2>
+            <p class="help-modal-subtitle">Como usar a URL e resolver falhas de redirecionamento automático</p>
+          </div>
+        </div>
+        <button type="button" class="help-modal-close" id="helpModalCloseBtn" onclick="closeHelp()" aria-label="Fechar janela de ajuda">
+          <svg viewBox="0 0 24 24">
+            <path d="M19,6.41L17.59,5L12,10.59L6.41,5L5,6.41L10.59,12L5,17.59L6.41,19L12,13.41L17.59,19L19,17.59L13.41,12L19,6.41Z"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="help-modal-body">
+        <section class="help-block">
+          <div class="help-block-header">
+            <span class="help-block-badge">Solução</span>
+            <h3 class="help-block-title">O cliente torrent não abriu? Resolva em 3 passos</h3>
+          </div>
+          <div class="help-steps">
+            <div class="help-step-item">
+              <div class="help-step-num">1</div>
+              <div class="help-step-text">
+                <h4>Instale um cliente torrent compatível</h4>
+                <p>Seu sistema precisa de um programa capaz de abrir links magnet, como o <a href="https://www.qbittorrent.org/download" target="_blank" rel="noopener noreferrer">qBittorrent</a>, <a href="https://transmissionbt.com/" target="_blank" rel="noopener noreferrer">Transmission</a> ou <a href="https://deluge-torrent.org/" target="_blank" rel="noopener noreferrer">Deluge</a>.</p>
+              </div>
+            </div>
+            <div class="help-step-item">
+              <div class="help-step-num">2</div>
+              <div class="help-step-text">
+                <h4>Associe o protocolo <code>magnet:</code> ao aplicativo</h4>
+                <p>Durante a instalação, marque a opção para definir o cliente como padrão para links magnet (no Windows, verifique em <em>Configurações → Aplicativos padrão → Escolher padrões por tipo de link</em>).</p>
+              </div>
+            </div>
+            <div class="help-step-item">
+              <div class="help-step-num">3</div>
+              <div class="help-step-text">
+                <h4>Autorize a abertura no navegador e tente novamente</h4>
+                <p>Ao tentar abrir, o navegador pode perguntar se deseja abrir o aplicativo externo. Clique em <strong>Abrir</strong> e marque <em>Sempre permitir</em> para redirecionar automaticamente.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="help-block">
+          <div class="help-block-header">
+            <span class="help-block-badge">Formato</span>
+            <h3 class="help-block-title">Como criar sua URL clicável</h3>
+          </div>
+          <div class="help-steps">
+            <div class="help-step-item">
+              <div class="help-step-num">1</div>
+              <div class="help-step-text">
+                <h4>Anexe o link magnet após o símbolo <code>#</code></h4>
+                <p>Copie seu link começando por <code>magnet:?</code> e cole logo após a barra e cerquilha da URL do site. Tudo após <code>#</code> permanece apenas no seu navegador.</p>
+              </div>
+            </div>
+          </div>
+          <div class="help-url-box">
+            <code class="help-url-code" id="helpExampleUrl">https://regirako.github.io/Magnet2URL/#magnet:?xt=urn:btih:EXEMPLO123456789...</code>
+            <button type="button" class="help-copy-btn" id="helpCopyBtn" onclick="copyHelpExample()">Copiar exemplo</button>
+          </div>
+          <p class="help-tip">
+            <strong>Dica:</strong> Links magnet completos com hash (<code>xt</code>), nome (<code>dn</code>) e trackers (<code>tr</code>) são reconhecidos com mais precisão pelo seu cliente torrent.
+          </p>
+        </section>
+      </div>
+
+      <div class="help-modal-footer">
+        <span class="help-modal-note">Processamento 100% local • Sem rastreamento</span>
+        <div class="help-modal-actions">
+          <button type="button" class="btn btn-secondary" onclick="closeHelp()">Fechar</button>
+          <button type="button" class="btn btn-primary hidden" id="helpModalRetryBtn" onclick="redirecionar(); closeHelp();">Tentar Novamente</button>
+        </div>
+      </div>
+    </div>
   </div>
 
   <!-- Audio Element -->
@@ -1361,14 +1806,81 @@
       document.getElementById('musicPlayer').classList.add('fade-in');
     }
 
-    function showHelp() {
-      alert("COMO USAR MAGNET2URL\n\n" +
-            "1. Obtenha um link magnet (começa com 'magnet:?')\n" +
-            "2. Adicione ao final da URL após #\n" +
-            "   Exemplo: https://regirako.github.io/Magnet2URL/#magnet:?xt=...\n" +
-            "3. A página redirecionará automaticamente\n" +
-            "4. Se não funcionar, siga o guia na barra lateral");
+    function showHelp(event) {
+      if (event) event.preventDefault();
+      const modal = document.getElementById('helpModal');
+      const retryBtn = document.getElementById('helpModalRetryBtn');
+      if (retryBtn) {
+        retryBtn.classList.toggle('hidden', !magnetLink.startsWith("magnet:?"));
+      }
+      if (modal) {
+        modal.classList.add('active');
+        modal.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+        const closeBtn = document.getElementById('helpModalCloseBtn');
+        if (closeBtn) closeBtn.focus();
+      }
       return false;
+    }
+
+    function closeHelp() {
+      const modal = document.getElementById('helpModal');
+      if (modal) {
+        modal.classList.remove('active');
+        modal.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+      }
+    }
+
+    function copyHelpExample() {
+      const exampleEl = document.getElementById('helpExampleUrl');
+      const copyBtn = document.getElementById('helpCopyBtn');
+      if (!exampleEl || !copyBtn) return;
+
+      const text = exampleEl.textContent.trim();
+      const markCopied = () => {
+        copyBtn.textContent = 'Copiado!';
+        setTimeout(() => {
+          copyBtn.textContent = 'Copiar exemplo';
+        }, 2000);
+      };
+
+      const fallbackCopy = () => {
+        const temp = document.createElement('textarea');
+        temp.value = text;
+        temp.style.position = 'fixed';
+        temp.style.opacity = '0';
+        document.body.appendChild(temp);
+        temp.select();
+        try {
+          if (document.execCommand('copy')) {
+            markCopied();
+          }
+        } finally {
+          document.body.removeChild(temp);
+        }
+      };
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(markCopied).catch(fallbackCopy);
+      } else {
+        fallbackCopy();
+      }
+    }
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') {
+        closeHelp();
+      }
+    });
+
+    const helpModalOverlay = document.getElementById('helpModal');
+    if (helpModalOverlay) {
+      helpModalOverlay.addEventListener('click', (event) => {
+        if (event.target === helpModalOverlay) {
+          closeHelp();
+        }
+      });
     }
 
     function updateStatusCard(title, description, showSpinner = false, showButton = false) {
@@ -1401,7 +1913,7 @@
               </svg>
               Tentar Novamente
             </button>
-            <button class="btn btn-secondary" onclick="showHelp()">
+            <button class="btn btn-secondary" onclick="showHelp(event)">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
                 <path d="M15.07,11.25L14.17,12.17C13.45,12.89 13,13.5 13,15H11V14.5C11,13.39 11.45,12.39 12.17,11.67L13.41,10.41C13.78,10.05 14,9.55 14,9C14,7.89 13.1,7 12,7A2,2 0 0,0 10,9H8A4,4 0 0,1 12,5A4,4 0 0,1 16,9C16,9.88 15.64,10.67 15.07,11.25M13,19H11V17H13M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12C22,6.47 17.5,2 12,2Z"/>
               </svg>
