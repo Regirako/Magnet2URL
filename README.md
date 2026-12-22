@@ -2,72 +2,76 @@
 
 # Magnet2URL
 
-**Converta links `magnet:?` em URLs HTTPS clicáveis com privacidade total no navegador.**
+**Transforme links `magnet:?` em URLs HTTPS clicáveis para Discord, Notion e Telegram — 100% local no navegador.**
 
-[![Live Demo](https://img.shields.io/badge/Live_Demo-GitHub_Pages-ff6b00?style=flat-square&logo=githubpages&logoColor=white&labelColor=0a0a0a)](https://regirako.github.io/Magnet2URL/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-ff9500?style=flat-square&labelColor=0a0a0a)](./LICENSE)
-[![Privacy](https://img.shields.io/badge/Processamento-100%25_Local-202020?style=flat-square&labelColor=0a0a0a)](https://regirako.github.io/Magnet2URL/)
+[![Acessar Online](https://img.shields.io/badge/Acessar_Online-GitHub_Pages-ff6b00?style=flat-square&logo=githubpages&logoColor=white&labelColor=0a0a0a)](https://regirako.github.io/Magnet2URL/)
+[![Licença MIT](https://img.shields.io/badge/License-MIT-ff9500?style=flat-square&labelColor=0a0a0a)](./LICENSE)
+[![Privacidade](https://img.shields.io/badge/Privacidade-100%25_Local-202020?style=flat-square&labelColor=0a0a0a)](https://regirako.github.io/Magnet2URL/)
+
+<br />
+
+<img src="./main-banner.png" alt="Demonstração do Magnet2URL" width="100%" />
+
+[Abrir aplicação](https://regirako.github.io/Magnet2URL/) • [Como usar](#como-usar) • [Recursos](#recursos-e-privacidade) • [Compatibilidade](#compatibilidade)
 
 </div>
 
 ---
 
-Plataformas como **Discord**, **Notion**, **Telegram** e diversos editores de texto não reconhecem o protocolo `magnet:` como link clicável. O **Magnet2URL** resolve esse problema encapsulando qualquer magnet link em uma URL HTTPS padrão que redireciona automaticamente para o cliente torrent instalado no dispositivo do usuário.
-
----
-
-## Demonstração
-
-<p align="center">
-  <img src="./main-banner.png" alt="Demonstração da interface do Magnet2URL" width="100%" />
-</p>
-
-> Acesse a aplicação publicada em **[regirako.github.io/Magnet2URL](https://regirako.github.io/Magnet2URL/)**.
+Plataformas como **Discord**, **Notion** e **Telegram** não reconhecem o protocolo `magnet:` como link clicável. O **Magnet2URL** encapsula qualquer link magnet em uma URL HTTPS padrão que identifica os dados do arquivo e redireciona automaticamente para o cliente torrent instalado no dispositivo.
 
 ---
 
 ## Como usar
 
-Você pode montar o link diretamente pelo **Gerador de URL** na própria página ou seguir o formato abaixo:
+Você pode gerar o link diretamente pela página ou montar a URL manualmente:
 
-1. Utilize a URL base da aplicação seguida do caractere `#`:
+### Pelo gerador integrado
 
-   ```text
-   https://regirako.github.io/Magnet2URL/#
-   ```
+1. Acesse **[regirako.github.io/Magnet2URL](https://regirako.github.io/Magnet2URL/)**.
+2. Abra a aba **Gerador de URL** e cole o link começando por `magnet:?`.
+3. Escolha entre **URL Direta** ou **Markdown (Discord / Notion)** e clique em **Copiar**.
 
-2. Cole o link magnet completo logo após `#`:
+### Montagem manual da URL
 
-   ```text
-   https://regirako.github.io/Magnet2URL/#magnet:?xt=urn:btih:b0aaad320310d1d1205d509b6589352da6bf0b16&dn=linuxmint-21.1-xfce-64bit.iso&tr=udp://tracker.openbittorrent.com:6969&tr=udp://tracker.opentrackr.org:1337/announce
-   ```
+Anexe o link magnet completo após o caractere `#` no endereço base:
 
-3. Compartilhe normalmente como um link padrão ou formatado em Markdown (Discord, Notion, documentação, etc.):
+```text
+https://regirako.github.io/Magnet2URL/#magnet:?xt=urn:btih:b0aaad320310d1d1205d509b6589352da6bf0b16&dn=linuxmint-21.1-xfce-64bit.iso&tr=udp://tracker.openbittorrent.com:6969&tr=udp://tracker.opentrackr.org:1337/announce
+```
 
-   ```markdown
-   [Baixar Linux Mint](https://regirako.github.io/Magnet2URL/#magnet:?xt=urn:btih:b0aaad320310d1d1205d509b6589352da6bf0b16&dn=linuxmint-21.1-xfce-64bit.iso&tr=udp://tracker.openbittorrent.com:6969&tr=udp://tracker.opentrackr.org:1337/announce)
-   ```
+Exemplo formatado em Markdown para compartilhar no Discord ou Notion:
 
-> **Dica:** Links magnet completos — contendo hash (`xt`), nome de exibição (`dn`) e trackers (`tr`) — garantem identificação imediata pelo cliente torrent.
+```markdown
+[Baixar Linux Mint](https://regirako.github.io/Magnet2URL/#magnet:?xt=urn:btih:b0aaad320310d1d1205d509b6589352da6bf0b16&dn=linuxmint-21.1-xfce-64bit.iso&tr=udp://tracker.openbittorrent.com:6969&tr=udp://tracker.opentrackr.org:1337/announce)
+```
+
+> **Dica:** Links contendo hash (`xt`), nome (`dn`) e trackers (`tr`) permitem identificação mais rápida pelo cliente torrent.
 
 ---
 
-## Privacidade e compatibilidade
+## Recursos e privacidade
 
-- **Execução local e sem rastreamento** — Todo o conteúdo após `#` (fragmento de URL) é processado exclusivamente no navegador do usuário e nunca é enviado a servidores externos.
-- **Redirecionamento assistido** — Caso o sistema não abra o cliente torrent automaticamente, a página exibe um guia prático de configuração e um botão de nova tentativa.
-- **Clientes compatíveis** — qBittorrent, Transmission, Deluge, WebTorrent e qualquer aplicação associada ao protocolo `magnet:`.
-- **Navegadores suportados** — Google Chrome, Microsoft Edge, Mozilla Firefox, Brave e navegadores modernos em desktop e mobile.
+| Recurso | Como funciona |
+| --- | --- |
+| **Execução 100% local** | Tudo após `#` (fragmento de URL) é processado apenas no navegador e nunca é enviado a servidores externos. |
+| **Leitura de metadados** | Exibe automaticamente o nome do arquivo, InfoHash e quantidade de trackers quando um magnet válido é carregado. |
+| **Conversor integrado** | Gera links prontos em URL direta ou Markdown sem depender de ferramentas externas. |
+| **Assistência de redirecionamento** | Caso o navegador ou sistema não abra o cliente torrent automaticamente, oferece guia passo a passo e nova tentativa. |
 
-### Precisa extrair o magnet de um arquivo `.torrent`?
+---
 
-Para converter arquivos `.torrent` locais em links `magnet:?` antes de compartilhá-los via Magnet2URL, você pode usar a ferramenta auxiliar [t2m](https://nutbread.github.io/t2m/) ([repositório](https://github.com/nutbread/t2m)).
+## Compatibilidade
+
+- **Clientes torrent:** qBittorrent, Transmission, Deluge, WebTorrent e qualquer aplicação associada ao protocolo `magnet:`.
+- **Navegadores:** Google Chrome, Microsoft Edge, Mozilla Firefox, Brave e navegadores modernos em desktop e mobile.
+- **Arquivos `.torrent`:** Se precisar extrair um magnet link a partir de um arquivo `.torrent` local, utilize a ferramenta auxiliar [t2m](https://nutbread.github.io/t2m/) ([repositório](https://github.com/nutbread/t2m)).
 
 ---
 
 ## Licença
 
-Distribuído sob a licença **[MIT](./LICENSE)**. Consulte o arquivo `LICENSE` para mais detalhes.
+Distribuído sob a licença **[MIT](./LICENSE)**. Consulte o arquivo `LICENSE` para mais informações.
 
 ---
 
