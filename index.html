@@ -11,24 +11,23 @@
   <meta http-equiv="X-XSS-Protection" content="1; mode=block">
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https:; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; media-src 'self';">
-  
+
   <style>
     :root {
       --bg-primary: #0a0a0a;
       --bg-secondary: #121212;
-      --bg-card: #1a1a1a;
+      --bg-card: #161616;
       --bg-surface: #202020;
-      --border-color: #2a2a2a;
-      --border-light: #3a3a3a;
-      --accent-primary: #ffffff;
-      --accent-secondary: #ffffff;
-      --text-primary: #ffffff;
-      --text-secondary: #ffffff;
-      --text-tertiary: #ffffff;
-      --gradient-primary: linear-gradient(145deg, #1a1a1a 0%, #0f0f0f 100%);
+      --border-color: #242424;
+      --border-light: #333333;
+      --accent-orange: #ff6b00;
+      --accent-amber: #ff9500;
       --gradient-accent: linear-gradient(135deg, #ff6b00 0%, #ff9500 100%);
-      --accent-glow: 0 4px 20px rgba(255, 107, 0, 0.3);
-      --card-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+      --text-primary: #ffffff;
+      --text-secondary: rgba(255, 255, 255, 0.72);
+      --text-muted: rgba(255, 255, 255, 0.48);
+      --accent-glow: 0 6px 22px rgba(255, 107, 0, 0.28);
+      --card-shadow: 0 24px 64px rgba(0, 0, 0, 0.55);
     }
 
     * {
@@ -45,591 +44,786 @@
 
     body {
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-      background: var(--bg-primary);
+      background:
+        radial-gradient(760px 400px at 50% 0%, rgba(255, 107, 0, 0.08), transparent 70%),
+        var(--bg-primary);
       color: var(--text-primary);
       line-height: 1.5;
-      position: relative;
       min-height: 100vh;
       min-height: 100dvh;
-      font-weight: 400;
-      letter-spacing: 0.01em;
-      padding: 0;
-      margin: 0;
-      font-size: 0.9em;
+      padding: 24px 40px 26px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
       overflow-x: hidden;
-      overflow-y: auto;
-    }
-
-    .container {
-      width: 100%;
-      max-width: 100%;
-      margin: 0;
-      padding: 15px;
-      display: grid;
-      grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr);
-      grid-template-rows: auto 1fr auto;
-      gap: 20px;
-      grid-template-areas: 
-        "header header"
-        "main sidebar"
-        "footer footer";
-      min-height: 100vh;
-      min-height: 100dvh;
+      -webkit-font-smoothing: antialiased;
     }
 
     /* Header */
-    .header {
-      grid-area: header;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 10px 0 15px 0;
-      border-bottom: 1px solid var(--border-light);
-      flex-wrap: wrap;
-      gap: 15px;
-      font-size: 0.95em;
+    .topbar {
       width: 100%;
+      max-width: 1180px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border-color);
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
       min-width: 0;
     }
 
-    .logo-text {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-
-    .logo-title {
-      font-size: 1.8rem;
+    .brand-title {
+      font-size: 1.48rem;
       font-weight: 700;
-      background: linear-gradient(135deg, var(--text-primary) 0%, var(--text-secondary) 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-      letter-spacing: -0.02em;
+      letter-spacing: -0.025em;
+      color: var(--text-primary);
     }
 
-    .logo-subtitle {
-      font-size: 0.9rem;
-      color: var(--text-tertiary);
-      font-weight: 400;
-    }
-
-    .security-badge {
-      background: var(--bg-surface);
-      border: 1px solid var(--border-light);
-      border-radius: 8px;
-      padding: 8px 15px;
+    .brand-sub {
       font-size: 0.85rem;
-      color: var(--accent-secondary);
+      color: var(--text-secondary);
+    }
+
+    .top-right {
       display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .trust-box {
+      display: inline-flex;
       align-items: center;
       gap: 8px;
-      box-shadow: var(--accent-glow);
-      transition: all 0.3s ease;
-      white-space: normal;
-      max-width: 100%;
-      min-width: 0;
+      padding: 7px 12px;
+      border-radius: 8px;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      font-size: 0.8rem;
+      color: var(--text-secondary);
     }
 
-    .security-badge span {
-      min-width: 0;
-      line-height: 1.3;
-      overflow-wrap: anywhere;
-      word-break: break-word;
-    }
-
-    .security-badge svg {
+    .trust-box svg {
+      width: 16px;
+      height: 16px;
+      stroke: var(--accent-amber);
+      fill: none;
+      stroke-width: 1.85;
+      stroke-linecap: round;
+      stroke-linejoin: round;
       flex-shrink: 0;
     }
 
-    .security-badge:hover {
-      border-color: var(--accent-secondary);
-      transform: translateY(-2px);
+    .nav-btn {
+      padding: 7px 13px;
+      border-radius: 8px;
+      background: transparent;
+      border: 1px solid var(--border-color);
+      color: var(--text-secondary);
+      font-size: 0.8rem;
+      font-weight: 500;
+      text-decoration: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
     }
 
-    /* Main Content */
-    .main-content {
-      grid-area: main;
+    .nav-btn:hover {
+      border-color: var(--border-light);
+      color: var(--text-primary);
+      background: var(--bg-secondary);
+    }
+
+    .nav-btn svg {
+      width: 14px;
+      height: 14px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.85;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      flex-shrink: 0;
+    }
+
+    /* Main Spotlight Stage */
+    .stage {
+      width: 100%;
+      max-width: 880px;
       display: flex;
       flex-direction: column;
-      gap: 20px;
-      min-width: 0;
-      width: 100%;
-      height: 100%;
+      gap: 18px;
+      margin: 22px 0 14px;
     }
 
-    .status-section {
-      background: var(--gradient-primary);
+    .hero-card {
+      background: var(--bg-secondary);
       border: 1px solid var(--border-light);
-      border-radius: 18px;
-      padding: 28px 20px;
-      position: relative;
-      overflow: visible;
-      box-shadow: var(--card-shadow);
-      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-      min-height: 280px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin-top: 0;
-      width: 100%;
-      flex: 1;
-    }
-
-    .status-section:hover {
-      border-color: #444444;
-      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
-    }
-
-    .status-content {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
+      border-radius: 16px;
+      padding: 32px 34px 28px;
       text-align: center;
-      width: 100%;
-      max-width: 900px;
-      margin: 0 auto;
-      padding: 5px;
+      box-shadow: var(--card-shadow);
     }
 
-    .status-avatar-container {
-      width: 130px;
-      height: 130px;
-      margin-bottom: 20px;
-      position: relative;
+    .mascot {
+      width: 96px;
+      height: 96px;
+      margin: 0 auto 14px;
       display: flex;
       align-items: center;
       justify-content: center;
-      flex-shrink: 0;
     }
 
-    .status-avatar {
+    .mascot img {
       width: 100%;
       height: 100%;
       object-fit: contain;
-      transition: all 0.3s ease;
-      filter: brightness(1.1) contrast(1.1) saturate(1.2);
-      animation: avatar-pulse 2s infinite alternate ease-in-out;
+      filter: drop-shadow(0 0 14px rgba(255, 107, 0, 0.55));
+      animation: avatar-pulse 2.2s infinite alternate ease-in-out;
+      transition: transform 0.25s ease;
     }
 
-    .status-avatar:hover {
-      transform: rotate(5deg) scale(1.05);
-      filter: brightness(1.2) contrast(1.2) saturate(1.3);
-      animation-play-state: paused;
+    .mascot img:hover {
+      transform: scale(1.04);
+    }
+
+    .music-playing .mascot img {
+      animation: music-pulse 1.1s infinite alternate ease-in-out;
     }
 
     @keyframes avatar-pulse {
-      0% {
-        filter: brightness(1.1) contrast(1.1) saturate(1.2) drop-shadow(0 0 10px rgba(255, 107, 0, 0.4));
-      }
-      50% {
-        filter: brightness(1.15) contrast(1.15) saturate(1.25) drop-shadow(0 0 20px rgba(255, 107, 0, 0.6));
-      }
-      100% {
-        filter: brightness(1.1) contrast(1.1) saturate(1.2) drop-shadow(0 0 15px rgba(255, 107, 0, 0.8));
-      }
-    }
-
-    .music-playing .status-avatar {
-      animation: music-pulse 1s infinite alternate ease-in-out;
+      0% { filter: drop-shadow(0 0 10px rgba(255, 107, 0, 0.4)); }
+      100% { filter: drop-shadow(0 0 18px rgba(255, 107, 0, 0.72)); }
     }
 
     @keyframes music-pulse {
       0% {
-        filter: brightness(1.1) contrast(1.1) saturate(1.2) drop-shadow(0 0 15px rgba(255, 107, 0, 0.6));
+        filter: drop-shadow(0 0 12px rgba(255, 107, 0, 0.55));
         transform: scale(1);
       }
-      50% {
-        filter: brightness(1.2) contrast(1.2) saturate(1.3) drop-shadow(0 0 25px rgba(255, 107, 0, 0.8));
-        transform: scale(1.02);
-      }
       100% {
-        filter: brightness(1.15) contrast(1.15) saturate(1.25) drop-shadow(0 0 20px rgba(255, 107, 0, 1));
-        transform: scale(1.01);
+        filter: drop-shadow(0 0 22px rgba(255, 107, 0, 0.88));
+        transform: scale(1.03);
       }
     }
 
-    .status-icon {
-      width: 55px;
-      height: 55px;
-      fill: var(--accent-secondary);
-      filter: drop-shadow(0 4px 8px rgba(0,0,0,0.3));
-    }
-
-    .status-text {
-      width: 100%;
-    }
-
-    .status-title {
+    .hero-title {
       font-size: 1.8rem;
       font-weight: 700;
-      margin-bottom: 12px;
+      letter-spacing: -0.025em;
+      margin-bottom: 8px;
       color: var(--text-primary);
       line-height: 1.25;
-      word-wrap: break-word;
-      overflow-wrap: break-word;
     }
 
-    .status-description {
+    .hero-desc {
+      font-size: 0.93rem;
       color: var(--text-secondary);
-      font-size: 1rem;
-      margin-bottom: 20px;
-      max-width: 800px;
-      margin-left: auto;
-      margin-right: auto;
+      max-width: 560px;
+      margin: 0 auto 22px;
       line-height: 1.5;
-      word-wrap: break-word;
-      overflow-wrap: break-word;
     }
 
-    .status-actions {
+    .hero-desc code {
+      color: var(--accent-amber);
+      font-family: 'Consolas', 'Monaco', monospace;
+      background: rgba(255, 255, 255, 0.06);
+      padding: 1px 6px;
+      border-radius: 4px;
+      font-size: 0.88em;
+    }
+
+    /* Spinner */
+    .spinner {
+      width: 44px;
+      height: 44px;
+      border: 3px solid rgba(255, 107, 0, 0.14);
+      border-top-color: var(--accent-orange);
+      border-radius: 50%;
+      animation: spin 0.9s linear infinite;
+      margin: 6px auto 4px;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* Magnet File Metadata Bar */
+    .magnet-card {
+      background: var(--bg-primary);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 12px 16px;
+      margin: 0 auto 22px;
+      max-width: 640px;
       display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      text-align: left;
+    }
+
+    .magnet-left {
+      display: flex;
+      align-items: center;
       gap: 12px;
-      margin-top: 15px;
-      flex-wrap: wrap;
+      min-width: 0;
+    }
+
+    .magnet-icon {
+      width: 20px;
+      height: 20px;
+      stroke: var(--accent-amber);
+      fill: none;
+      stroke-width: 1.85;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      flex-shrink: 0;
+    }
+
+    .magnet-name {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .magnet-meta {
+      font-family: 'Consolas', 'Monaco', monospace;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .copy-mini {
+      padding: 6px 11px;
+      border-radius: 7px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      color: var(--text-secondary);
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .copy-mini:hover {
+      border-color: var(--accent-amber);
+      color: var(--text-primary);
+    }
+
+    .copy-mini svg {
+      width: 13px;
+      height: 13px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.85;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    /* Example URL Bar on Home state */
+    .url-example-bar {
+      background: var(--bg-primary);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 11px 14px;
+      margin: 0 auto 22px;
+      max-width: 640px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      text-align: left;
+    }
+
+    .url-example-bar code {
+      font-family: 'Consolas', 'Monaco', monospace;
+      font-size: 0.78rem;
+      color: var(--accent-amber);
+      word-break: break-all;
+      line-height: 1.4;
+      min-width: 0;
+    }
+
+    /* Action Buttons */
+    .cta-row {
+      display: flex;
       justify-content: center;
-      width: 100%;
+      gap: 10px;
+      flex-wrap: wrap;
     }
 
     .btn {
-      padding: 12px 25px;
-      border-radius: 8px;
-      font-size: 0.9rem;
+      padding: 11px 22px;
+      border-radius: 9px;
+      font-size: 0.88rem;
       font-weight: 600;
-      text-decoration: none;
-      border: none;
-      cursor: pointer;
-      transition: all 0.3s ease;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
-      min-width: 160px;
-      max-width: 100%;
-      box-shadow: var(--accent-glow);
-      letter-spacing: 0.01em;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .btn:focus {
+      outline: none;
+    }
+
+    .btn:focus-visible,
+    .nav-btn:focus-visible,
+    .copy-mini:focus-visible,
+    .tab-item:focus-visible,
+    .dock-btn:focus-visible,
+    .dock-skip:focus-visible,
+    .help-modal-close:focus-visible {
+      outline: 2px solid var(--accent-amber);
+      outline-offset: 2px;
+    }
+
+    .btn svg {
+      width: 16px;
+      height: 16px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      flex-shrink: 0;
     }
 
     .btn-primary {
       background: var(--gradient-accent);
-      color: var(--text-primary);
-      position: relative;
-      overflow: hidden;
-    }
-
-    .btn-primary::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: -100%;
-      width: 100%;
-      height: 100%;
-      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
-      transition: left 0.6s;
-    }
-
-    .btn-primary:hover::before {
-      left: 100%;
+      color: #ffffff;
+      box-shadow: var(--accent-glow);
     }
 
     .btn-primary:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 12px 30px rgba(255, 107, 0, 0.4);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 26px rgba(255, 107, 0, 0.38);
     }
 
     .btn-secondary {
       background: var(--bg-surface);
-      color: var(--accent-secondary);
       border: 1px solid var(--border-light);
+      color: #ffffff;
     }
 
     .btn-secondary:hover {
-      border-color: var(--accent-secondary);
-      transform: translateY(-3px);
-      box-shadow: 0 8px 25px rgba(255, 255, 255, 0.1);
+      border-color: var(--accent-amber);
+      transform: translateY(-2px);
     }
 
-    /* Info Grid */
-    .info-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 15px;
-      width: 100%;
+    .btn-subtle {
+      background: transparent;
+      border: 1px solid var(--border-color);
+      color: var(--text-secondary);
     }
 
-    .info-card {
-      background: var(--bg-surface);
-      border: 1px solid var(--border-light);
+    .btn-subtle:hover {
+      border-color: var(--border-light);
+      color: var(--text-primary);
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    /* Underline Tabs Section */
+    .guide-panel {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
       border-radius: 16px;
-      padding: 20px;
-      transition: all 0.3s ease;
-      display: flex;
-      flex-direction: column;
-      box-shadow: var(--card-shadow);
-      position: relative;
       overflow: hidden;
-      min-width: 0;
-      font-size: 0.9em;
     }
 
-    .info-card::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 1px;
-      background: linear-gradient(90deg, transparent, var(--accent-secondary), transparent);
-      opacity: 0;
-      transition: opacity 0.3s ease;
-    }
-
-    .info-card:hover::before {
-      opacity: 1;
-    }
-
-    .info-card:hover {
-      border-color: #444444;
-      transform: translateY(-5px);
-      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
-    }
-
-    .info-card-icon {
-      width: 45px;
-      height: 45px;
-      background: var(--bg-card);
-      border-radius: 10px;
+    .tabs-bar {
       display: flex;
       align-items: center;
-      justify-content: center;
-      margin-bottom: 15px;
-      border: 1px solid var(--border-color);
+      justify-content: space-between;
+      gap: 12px;
+      padding: 0 22px;
+      border-bottom: 1px solid var(--border-color);
+      background: rgba(255, 255, 255, 0.015);
+      flex-wrap: wrap;
+    }
+
+    .tabs-links {
+      display: flex;
+      gap: 24px;
+    }
+
+    .tab-item {
+      padding: 13px 2px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: transparent;
+      border: none;
+      border-bottom: 2px solid transparent;
+      cursor: pointer;
+      transition: color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .tab-item:hover {
+      color: var(--text-secondary);
+    }
+
+    .tab-item.active {
+      color: var(--text-primary);
+      border-bottom-color: var(--accent-orange);
+    }
+
+    .tabs-right {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
+    .tab-content {
+      display: none;
+    }
+
+    .tab-content.active {
+      display: block;
+    }
+
+    .steps-columns {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .step-col {
+      padding: 20px 22px;
+      border-right: 1px solid var(--border-color);
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      min-width: 0;
+    }
+
+    .step-col:last-child {
+      border-right: none;
+    }
+
+    .step-head {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    .step-num {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--accent-amber);
+      font-variant-numeric: tabular-nums;
       flex-shrink: 0;
     }
 
-    .info-card-icon svg {
-      width: 22px;
-      height: 22px;
-      fill: var(--accent-secondary);
-    }
-
-    .info-card h3 {
-      color: var(--accent-secondary);
-      font-size: 1.1rem;
-      margin-bottom: 10px;
-      font-weight: 600;
-      line-height: 1.3;
-    }
-
-    .info-card p {
-      color: var(--text-tertiary);
+    .step-col h4 {
       font-size: 0.9rem;
-      line-height: 1.4;
-      flex-grow: 1;
+      font-weight: 600;
+      color: var(--text-primary);
     }
 
-    .info-card a {
-      color: var(--accent-secondary);
+    .step-col p {
+      font-size: 0.81rem;
+      color: var(--text-secondary);
+      line-height: 1.48;
+    }
+
+    .step-col a {
+      color: var(--accent-amber);
+      font-weight: 600;
       text-decoration: underline;
-      transition: border-color 0.3s ease;
-      font-weight: bold;
     }
 
-    .info-card a:hover {
-      opacity: 0.8;
+    .step-col a:hover {
+      opacity: 0.85;
     }
 
-    .bold-text {
-      font-weight: bold !important;
+    .step-col code {
+      color: var(--accent-amber);
+      font-family: 'Consolas', 'Monaco', monospace;
+      font-size: 0.88em;
     }
 
-    /* Sidebar */
-    .sidebar {
-      grid-area: sidebar;
+    /* Converter Tab */
+    .converter-pane {
+      padding: 20px 22px 22px;
       display: flex;
       flex-direction: column;
-      gap: 20px;
-      padding: 20px;
-      background: var(--bg-surface);
-      border-radius: 18px;
-      border: 1px solid var(--border-light);
-      box-shadow: var(--card-shadow);
-      min-width: 0;
-      height: 100%;
-      width: 100%;
+      gap: 12px;
     }
 
-    .section-title {
-      color: var(--accent-secondary);
-      font-size: 1.2rem;
-      margin-bottom: 15px;
+    .converter-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .converter-label {
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+    }
+
+    .mode-switch {
+      display: inline-flex;
+      background: var(--bg-primary);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .mode-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-size: 0.75rem;
       font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .mode-btn.active {
+      background: var(--bg-surface);
+      color: var(--text-primary);
+    }
+
+    .converter-input-row {
+      display: flex;
+      gap: 10px;
+    }
+
+    .converter-input {
+      flex: 1;
+      min-width: 0;
+      background: var(--bg-primary);
+      border: 1px solid var(--border-light);
+      border-radius: 9px;
+      padding: 10px 13px;
+      color: var(--text-primary);
+      font-family: 'Consolas', 'Monaco', monospace;
+      font-size: 0.8rem;
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+
+    .converter-input:focus {
+      border-color: var(--accent-amber);
+    }
+
+    .converter-input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .converter-result {
+      background: var(--bg-primary);
+      border: 1px solid var(--border-color);
+      border-radius: 9px;
+      padding: 10px 13px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .converter-result code {
+      font-family: 'Consolas', 'Monaco', monospace;
+      font-size: 0.78rem;
+      color: var(--accent-amber);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      min-width: 0;
+    }
+
+    .converter-result.empty code {
+      color: var(--text-muted);
+    }
+
+    .converter-actions {
       display: flex;
       align-items: center;
       gap: 8px;
-      padding-bottom: 10px;
-      border-bottom: 1px solid var(--border-color);
-    }
-
-    .tutorial-section {
-      background: var(--bg-card);
-      border: 1px solid var(--border-color);
-      border-radius: 14px;
-      padding: 20px;
-      box-shadow: var(--accent-glow);
-      font-size: 0.9em;
-      min-width: 0;
-    }
-
-    .step {
-      display: flex;
-      gap: 12px;
-      margin-bottom: 15px;
-      padding-bottom: 15px;
-      border-bottom: 1px solid rgba(255,255,255,0.05);
-    }
-
-    .step:last-child {
-      margin-bottom: 0;
-      padding-bottom: 0;
-      border-bottom: none;
-    }
-
-    .step-number {
-      width: 32px;
-      height: 32px;
-      background: var(--gradient-accent);
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 700;
-      color: var(--text-primary);
       flex-shrink: 0;
-      font-size: 1rem;
-      box-shadow: var(--accent-glow);
     }
 
-    .step-content {
-      min-width: 0;
-    }
-
-    .step-content h4 {
-      color: var(--text-primary);
-      margin-bottom: 6px;
-      font-size: 1rem;
-      font-weight: 600;
-    }
-
-    .step-content p {
-      color: var(--text-tertiary);
-      font-size: 0.9rem;
-      line-height: 1.4;
-      word-break: break-word;
-    }
-
-    .step-content a {
-      color: var(--accent-secondary);
-      text-decoration: underline;
-      transition: border-color 0.3s ease;
-      font-weight: bold;
-    }
-
-    .step-content a:hover {
-      opacity: 0.8;
-    }
-
-    .music-player {
-      background: var(--bg-card);
-      border: 1px solid var(--border-color);
-      border-radius: 14px;
-      padding: 20px;
-      box-shadow: var(--accent-glow);
-      font-size: 0.9em;
-      min-width: 0;
-    }
-
-    .music-controls {
+    /* Bottom Region (Music Dock sits cleanly above footer line) */
+    .bottom-area {
+      width: 100%;
+      max-width: 1180px;
       display: flex;
       flex-direction: column;
-      gap: 15px;
+      gap: 14px;
+      margin-top: auto;
     }
 
-    .music-btn {
-      background: var(--gradient-accent);
-      border: none;
-      color: var(--text-primary);
-      padding: 12px 20px;
-      border-radius: 8px;
-      cursor: pointer;
-      transition: all 0.3s ease;
+    .dock-row {
+      display: flex;
+      justify-content: flex-end;
+      width: 100%;
+    }
+
+    .music-dock {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: 12px;
+      padding: 8px 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
+      max-width: 100%;
+    }
+
+    .music-dock-avatar {
+      width: 28px;
+      height: 28px;
+      flex-shrink: 0;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 10px;
-      font-size: 0.9rem;
-      font-weight: 600;
-      box-shadow: var(--accent-glow);
-      width: 100%;
     }
 
-    .music-btn:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 10px 25px rgba(255, 107, 0, 0.4);
-    }
-
-    .music-btn svg {
-      width: 18px;
-      height: 18px;
-      fill: currentColor;
-      flex-shrink: 0;
-    }
-
-    .visualizer-container {
-      width: 100%;
-      max-width: 100%;
-      height: 70px;
-      background: linear-gradient(to bottom, #1a1a1a, #0a0a0a);
-      border-radius: 8px;
-      overflow: hidden;
-      border: 1px solid var(--border-color);
-      position: relative;
-    }
-
-    .visualizer {
+    .music-dock-avatar img {
       width: 100%;
       height: 100%;
-      position: relative;
-      display: flex;
-      align-items: flex-end;
-      justify-content: space-around;
-      padding: 10px;
+      object-fit: contain;
+      filter: drop-shadow(0 0 6px rgba(255, 107, 0, 0.5));
     }
 
-    .visualizer-bar {
-      width: 6px;
-      background: linear-gradient(to top, #ff6b00, #ff9500, #ffaa00);
-      border-radius: 4px 4px 0 0;
-      transition: height 0.1s ease;
-      min-height: 8px;
-      box-shadow: 0 0 8px rgba(255, 107, 0, 0.5);
+    .music-dock-meta {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.25;
+      min-width: 0;
+    }
+
+    .music-dock-name {
+      font-size: 0.79rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 150px;
+    }
+
+    .music-dock-sub {
+      font-size: 0.69rem;
+      color: var(--text-muted);
+    }
+
+    .mini-eq {
+      display: flex;
+      align-items: flex-end;
+      gap: 2px;
+      height: 14px;
+      margin: 0 2px;
+    }
+
+    .mini-eq .eq-bar {
+      width: 2.5px;
+      height: 25%;
+      border-radius: 2px;
+      background: linear-gradient(to top, #ff6b00, #ff9500);
+      transition: height 0.08s ease;
+    }
+
+    .dock-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      background: var(--gradient-accent);
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      flex-shrink: 0;
+      transition: transform 0.15s ease;
+    }
+
+    .dock-btn:hover {
+      transform: scale(1.06);
+    }
+
+    .dock-btn svg {
+      width: 13px;
+      height: 13px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2.2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .dock-skip {
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-secondary);
+      flex-shrink: 0;
+      transition: border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .dock-skip:hover {
+      border-color: var(--accent-amber);
+      color: var(--text-primary);
+    }
+
+    .dock-skip svg {
+      width: 12px;
+      height: 12px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
     }
 
     /* Footer */
     .footer {
-      grid-area: footer;
+      width: 100%;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 15px 0;
-      border-top: 1px solid var(--border-light);
-      color: var(--text-tertiary);
-      font-size: 0.85rem;
-      margin-top: 10px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border-color);
+      font-size: 0.8rem;
+      color: var(--text-muted);
       flex-wrap: wrap;
       gap: 12px;
-      width: 100%;
     }
 
     .footer-links {
@@ -639,448 +833,27 @@
     }
 
     .footer a {
-      color: var(--accent-secondary);
+      color: var(--text-secondary);
       text-decoration: none;
-      transition: color 0.3s ease;
-      font-weight: 500;
-      position: relative;
-      padding: 2px 0;
-      white-space: nowrap;
-      font-size: 0.9rem;
-    }
-
-    .footer a::after {
-      content: '';
-      position: absolute;
-      bottom: 0;
-      left: 0;
-      width: 0;
-      height: 1px;
-      background: var(--accent-secondary);
-      transition: width 0.3s ease;
-    }
-
-    .footer a:hover::after {
-      width: 100%;
+      transition: color 0.2s ease;
     }
 
     .footer a:hover {
       color: var(--text-primary);
     }
 
-    /* Animations */
-    .spinner {
-      width: 60px;
-      height: 60px;
-      border: 3px solid rgba(255,107,0,0.1);
-      border-top: 3px solid #ff6b00;
-      border-radius: 50%;
-      animation: spin 1s linear infinite;
-      margin: 15px auto;
-      box-shadow: 0 0 20px rgba(255,107,0,0.2);
-    }
-
-    @keyframes spin {
-      0% { transform: rotate(0deg); }
-      100% { transform: rotate(360deg); }
-    }
-
     .hidden {
       display: none !important;
     }
 
-    /* Responsive adjustments */
-    @media (max-width: 1024px) {
-      .container {
-        grid-template-columns: minmax(0, 1fr);
-        grid-template-rows: auto auto auto auto;
-        grid-template-areas: 
-          "header"
-          "main"
-          "sidebar"
-          "footer";
-        padding: 16px;
-        gap: 20px;
-      }
-
-      .main-content, .sidebar {
-        height: auto;
-      }
-
-      .status-section {
-        flex: initial;
-      }
-
-      .info-grid {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 15px;
-      }
-
-      .sidebar {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-        gap: 20px;
-      }
-    }
-
-    @media (max-width: 768px) {
-      body {
-        font-size: 0.85em;
-      }
-
-      .container {
-        padding: 14px;
-        gap: 16px;
-      }
-
-      .header {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 12px;
-        padding: 5px 0 12px 0;
-      }
-
-      .logo-title {
-        font-size: 1.5rem;
-      }
-
-      .logo-subtitle {
-        font-size: 0.85rem;
-      }
-
-      .security-badge {
-        font-size: 0.78rem;
-        padding: 6px 12px;
-        width: auto;
-        max-width: 100%;
-        flex-wrap: wrap;
-        justify-content: center;
-        text-align: center;
-        line-height: 1.3;
-      }
-
-      .status-section {
-        padding: 22px 16px;
-        min-height: auto;
-      }
-
-      .status-avatar-container {
-        width: 110px;
-        height: 110px;
-        margin-bottom: 16px;
-      }
-
-      .status-title {
-        font-size: 1.4rem;
-        margin-bottom: 10px;
-      }
-
-      .status-description {
-        font-size: 0.9rem;
-        margin-bottom: 16px;
-      }
-
-      .status-actions {
-        gap: 10px;
-      }
-
-      .btn {
-        min-width: 130px;
-        padding: 10px 18px;
-        font-size: 0.85rem;
-      }
-
-      .info-grid {
-        grid-template-columns: 1fr;
-        gap: 14px;
-      }
-
-      .info-card {
-        padding: 16px;
-      }
-
-      .sidebar {
-        grid-template-columns: 1fr;
-        padding: 18px;
-        gap: 16px;
-      }
-
-      .footer {
-        flex-direction: column;
-        align-items: center;
-        text-align: center;
-        gap: 12px;
-        padding: 12px 0;
-      }
-
-      .footer-links {
-        width: 100%;
-        justify-content: center;
-        gap: 15px;
-      }
-    }
-
-    @media (max-width: 480px) {
-      .container {
-        padding: 10px;
-        gap: 14px;
-      }
-
-      .header {
-        gap: 10px;
-      }
-
-      .logo-title {
-        font-size: 1.35rem;
-      }
-
-      .logo-subtitle {
-        font-size: 0.8rem;
-      }
-
-      .security-badge {
-        font-size: 0.72rem;
-        padding: 6px 10px;
-        gap: 6px;
-        line-height: 1.35;
-        text-align: center;
-        justify-content: center;
-        flex-wrap: wrap;
-      }
-
-      .status-section {
-        padding: 18px 12px;
-        border-radius: 14px;
-      }
-
-      .status-avatar-container {
-        width: 90px;
-        height: 90px;
-        margin-bottom: 12px;
-      }
-
-      .status-title {
-        font-size: 1.25rem;
-      }
-
-      .status-description {
-        font-size: 0.85rem;
-      }
-
-      .status-actions {
-        flex-direction: column;
-        align-items: stretch;
-      }
-
-      .btn {
-        width: 100%;
-        max-width: 100%;
-        min-width: 0;
-        padding: 11px 16px;
-      }
-
-      .info-card {
-        padding: 15px;
-        border-radius: 12px;
-      }
-
-      .info-card-icon {
-        width: 38px;
-        height: 38px;
-        margin-bottom: 12px;
-      }
-
-      .info-card-icon svg {
-        width: 18px;
-        height: 18px;
-      }
-
-      .info-card h3 {
-        font-size: 1rem;
-      }
-
-      .info-card p {
-        font-size: 0.85rem;
-      }
-
-      .sidebar {
-        padding: 14px;
-        border-radius: 14px;
-      }
-
-      .tutorial-section, .music-player {
-        padding: 14px;
-        border-radius: 12px;
-      }
-
-      .section-title {
-        font-size: 1.05rem;
-      }
-
-      .step {
-        gap: 10px;
-      }
-
-      .step-number {
-        width: 28px;
-        height: 28px;
-        font-size: 0.85rem;
-      }
-
-      .step-content h4 {
-        font-size: 0.95rem;
-      }
-
-      .step-content p {
-        font-size: 0.85rem;
-      }
-
-      .footer {
-        font-size: 0.75rem;
-      }
-
-      .footer-links {
-        gap: 12px;
-      }
-
-      .footer a {
-        font-size: 0.8rem;
-      }
-    }
-
-
-    @media (max-width: 360px) {
-      .security-badge {
-        font-size: 0.65rem;
-        padding: 5px 8px;
-        gap: 5px;
-      }
-      .security-badge span {
-      min-width: 0;
-      line-height: 1.3;
-      overflow-wrap: anywhere;
-      word-break: break-word;
-    }
-
-    .security-badge svg {
-        width: 16px;
-        height: 16px;
-      }
-      .logo-title {
-        font-size: 1.25rem;
-      }
-      .logo-subtitle {
-        font-size: 0.75rem;
-      }
-      .status-title {
-        font-size: 1.15rem;
-      }
-    }
-
-    @media (max-width: 330px) {
-      .security-badge {
-        font-size: 0.60rem;
-        padding: 4px 6px;
-        gap: 4px;
-      }
-      .security-badge span {
-      min-width: 0;
-      line-height: 1.3;
-      overflow-wrap: anywhere;
-      word-break: break-word;
-    }
-
-    .security-badge svg {
-        width: 14px;
-        height: 14px;
-      }
-    }
-
-    /* Utility classes */
-    .fade-in {
-      animation: fadeIn 0.5s ease forwards;
-    }
-
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(20px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    /* Example code styling */
-    .code-example {
-      background: rgba(0, 0, 0, 0.4);
-      border: 1px solid var(--border-color);
-      border-radius: 8px;
-      padding: 12px;
-      margin-top: 15px;
-      font-family: 'Consolas', 'Monaco', monospace;
-      font-size: 0.8rem;
-      width: 100%;
-      max-width: 100%;
-      overflow-x: auto;
-      box-sizing: border-box;
-    }
-
-    .code-example code {
-      color: var(--accent-secondary);
-      display: block;
-      line-height: 1.3;
-      word-break: break-all;
-      overflow-wrap: anywhere;
-      white-space: pre-wrap;
-    }
-
-    /* Status indicators */
-    .status-success .status-avatar-container .status-avatar {
-      animation: avatar-pulse 2s infinite alternate ease-in-out;
-    }
-
-    .status-error .status-avatar-container .status-avatar {
-      animation: avatar-pulse 2s infinite alternate ease-in-out;
-    }
-
-    /* Scrollbar */
-    ::-webkit-scrollbar {
-      width: 6px;
-      height: 6px;
-    }
-
-    ::-webkit-scrollbar-track {
-      background: var(--bg-card);
-      border-radius: 4px;
-    }
-
-    ::-webkit-scrollbar-thumb {
-      background: linear-gradient(to bottom, #ff6b00, #ff9500);
-      border-radius: 4px;
-    }
-
-    ::-webkit-scrollbar-thumb:hover {
-      background: linear-gradient(to bottom, #ff9500, #ffaa00);
-    }
-
-    /* Ensure content fits */
-    .content-wrapper {
-      width: 100%;
-      height: 100%;
-      display: flex;
-      flex-direction: column;
-    }
-
-    /* Make sure all text is visible */
-    .visible-text {
-      color: var(--text-primary) !important;
-      opacity: 1 !important;
-    }
-
-    /* Help Modal */
+    /* Compact Help Modal (Modelo 1 aesthetic, zero AI slop) */
     .help-modal-overlay {
       position: fixed;
       inset: 0;
       z-index: 9999;
-      background: rgba(5, 5, 5, 0.84);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
+      background: rgba(5, 5, 5, 0.82);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -1088,7 +861,7 @@
       opacity: 0;
       visibility: hidden;
       pointer-events: none;
-      transition: opacity 0.25s ease, visibility 0.25s ease;
+      transition: opacity 0.2s ease, visibility 0.2s ease;
     }
 
     .help-modal-overlay.active {
@@ -1099,30 +872,17 @@
 
     .help-modal {
       width: 100%;
-      max-width: 680px;
+      max-width: 520px;
       max-height: min(90vh, 90dvh);
-      background: linear-gradient(145deg, #171717 0%, #0d0d0d 100%);
+      background: var(--bg-secondary);
       border: 1px solid var(--border-light);
-      border-radius: 18px;
-      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(255, 107, 0, 0.14), 0 8px 36px rgba(255, 107, 0, 0.15);
+      border-radius: 14px;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.8);
       display: flex;
       flex-direction: column;
       overflow: hidden;
-      position: relative;
-      transform: translateY(18px) scale(0.97);
-      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .help-modal::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 2px;
-      background: linear-gradient(90deg, transparent 5%, #ff6b00 35%, #ff9500 65%, transparent 95%);
-      opacity: 0.9;
-      pointer-events: none;
+      transform: translateY(10px) scale(0.98);
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .help-modal-overlay.active .help-modal {
@@ -1133,530 +893,460 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
-      padding: 20px 24px;
+      gap: 12px;
+      padding: 18px 22px;
       border-bottom: 1px solid var(--border-color);
-      background: rgba(255, 255, 255, 0.02);
-    }
-
-    .help-modal-title-group {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      min-width: 0;
-    }
-
-    .help-modal-icon {
-      width: 44px;
-      height: 44px;
-      border-radius: 12px;
-      background: rgba(255, 107, 0, 0.12);
-      border: 1px solid rgba(255, 107, 0, 0.35);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      box-shadow: 0 0 18px rgba(255, 107, 0, 0.18);
-    }
-
-    .help-modal-icon svg {
-      width: 22px;
-      height: 22px;
-      fill: #ff9500;
     }
 
     .help-modal-title {
-      font-size: 1.2rem;
+      font-size: 1.05rem;
       font-weight: 700;
       color: var(--text-primary);
-      line-height: 1.25;
-      margin: 0;
-    }
-
-    .help-modal-subtitle {
-      font-size: 0.85rem;
-      color: rgba(255, 255, 255, 0.68);
-      margin-top: 2px;
-      line-height: 1.35;
     }
 
     .help-modal-close {
-      width: 36px;
-      height: 36px;
-      border-radius: 10px;
-      background: var(--bg-surface);
-      border: 1px solid var(--border-light);
-      color: rgba(255, 255, 255, 0.8);
+      width: 30px;
+      height: 30px;
+      border-radius: 7px;
+      background: transparent;
+      border: 1px solid var(--border-color);
+      color: var(--text-secondary);
       display: flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      flex-shrink: 0;
-      transition: all 0.2s ease;
+      transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
     }
 
-    .help-modal-close:hover,
-    .help-modal-close:focus-visible {
-      border-color: #ff9500;
+    .help-modal-close:hover {
+      border-color: var(--border-light);
       color: var(--text-primary);
-      background: rgba(255, 107, 0, 0.14);
-      outline: none;
+      background: var(--bg-surface);
     }
 
     .help-modal-close svg {
-      width: 18px;
-      height: 18px;
-      fill: currentColor;
+      width: 15px;
+      height: 15px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
     }
 
     .help-modal-body {
-      padding: 22px 24px;
+      padding: 20px 22px;
       overflow-y: auto;
       display: flex;
       flex-direction: column;
       gap: 18px;
     }
 
-    .help-block {
-      background: var(--bg-card);
-      border: 1px solid var(--border-color);
-      border-radius: 14px;
-      padding: 18px;
-    }
-
-    .help-block-header {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-
-    .help-block-badge {
-      font-size: 0.72rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      padding: 3px 9px;
-      border-radius: 999px;
-      background: rgba(255, 107, 0, 0.14);
-      border: 1px solid rgba(255, 107, 0, 0.35);
-      color: #ff9500;
-      flex-shrink: 0;
-    }
-
-    .help-block-title {
-      font-size: 1rem;
+    .help-section-title {
+      font-size: 0.85rem;
       font-weight: 600;
       color: var(--text-primary);
+      margin-bottom: 10px;
     }
 
-    .help-steps {
+    .help-list {
+      list-style: none;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 9px;
     }
 
-    .help-step-item {
+    .help-list li {
       display: flex;
-      align-items: flex-start;
-      gap: 12px;
-      padding: 12px;
-      border-radius: 10px;
-      background: rgba(255, 255, 255, 0.025);
-      border: 1px solid rgba(255, 255, 255, 0.06);
-    }
-
-    .help-step-num {
-      width: 26px;
-      height: 26px;
-      border-radius: 50%;
-      background: var(--gradient-accent);
-      color: var(--text-primary);
-      font-weight: 700;
-      font-size: 0.85rem;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      box-shadow: 0 2px 10px rgba(255, 107, 0, 0.35);
-      margin-top: 1px;
-    }
-
-    .help-step-text h4 {
-      font-size: 0.94rem;
-      font-weight: 600;
-      color: var(--text-primary);
-      margin-bottom: 3px;
-    }
-
-    .help-step-text p {
-      font-size: 0.86rem;
-      color: rgba(255, 255, 255, 0.76);
+      align-items: baseline;
+      gap: 9px;
+      font-size: 0.84rem;
+      color: var(--text-secondary);
       line-height: 1.45;
     }
 
-    .help-step-text a {
-      color: #ff9500;
+    .help-list li span.num {
+      color: var(--accent-amber);
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
+    }
+
+    .help-list a {
+      color: var(--accent-amber);
       font-weight: 600;
       text-decoration: underline;
     }
 
-    .help-step-text a:hover {
-      opacity: 0.85;
+    .help-list code {
+      font-family: 'Consolas', 'Monaco', monospace;
+      font-size: 0.85em;
+      color: var(--accent-amber);
+      background: rgba(255, 255, 255, 0.06);
+      padding: 1px 5px;
+      border-radius: 4px;
     }
 
-    .help-step-text code {
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      border-radius: 5px;
-      padding: 1px 6px;
-      font-family: 'Consolas', 'Monaco', monospace;
-      font-size: 0.82em;
-      color: #ffaa44;
+    .help-divider {
+      height: 1px;
+      background: var(--border-color);
     }
 
     .help-url-box {
-      margin-top: 12px;
-      background: #0b0b0b;
+      margin-top: 8px;
+      background: var(--bg-primary);
       border: 1px solid var(--border-color);
-      border-radius: 10px;
-      padding: 12px 14px;
+      border-radius: 8px;
+      padding: 9px 12px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
     }
 
-    .help-url-code {
+    .help-url-box code {
       font-family: 'Consolas', 'Monaco', monospace;
-      font-size: 0.8rem;
-      color: #ffaa44;
-      word-break: break-all;
-      line-height: 1.4;
-      min-width: 0;
-    }
-
-    .help-copy-btn {
-      padding: 7px 12px;
-      border-radius: 7px;
-      background: var(--bg-surface);
-      border: 1px solid var(--border-light);
-      color: var(--text-primary);
-      font-size: 0.78rem;
-      font-weight: 600;
-      cursor: pointer;
+      font-size: 0.76rem;
+      color: var(--accent-amber);
       white-space: nowrap;
-      flex-shrink: 0;
-      transition: all 0.2s ease;
-    }
-
-    .help-copy-btn:hover {
-      border-color: #ff9500;
-      background: rgba(255, 107, 0, 0.14);
-    }
-
-    .help-tip {
-      margin-top: 12px;
-      padding: 10px 12px;
-      border-radius: 9px;
-      background: rgba(255, 107, 0, 0.08);
-      border: 1px solid rgba(255, 107, 0, 0.25);
-      font-size: 0.82rem;
-      color: rgba(255, 255, 255, 0.84);
-      line-height: 1.45;
-    }
-
-    .help-tip strong {
-      color: #ff9500;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      min-width: 0;
     }
 
     .help-modal-footer {
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 16px 24px;
-      border-top: 1px solid var(--border-color);
-      background: rgba(255, 255, 255, 0.02);
-      flex-wrap: wrap;
-    }
-
-    .help-modal-note {
-      font-size: 0.8rem;
-      color: rgba(255, 255, 255, 0.62);
-    }
-
-    .help-modal-actions {
-      display: flex;
-      align-items: center;
+      justify-content: flex-end;
       gap: 10px;
-      margin-left: auto;
+      padding: 14px 22px;
+      border-top: 1px solid var(--border-color);
+      background: rgba(255, 255, 255, 0.015);
     }
 
-    .help-modal-actions .btn {
-      min-width: 130px;
-      padding: 10px 18px;
-      font-size: 0.86rem;
+    .help-modal-footer .btn {
+      padding: 9px 18px;
+      font-size: 0.84rem;
     }
 
-    @media (max-width: 600px) {
-      .help-modal-overlay {
-        padding: 12px;
+    /* Responsive */
+    @media (max-width: 900px) {
+      body {
+        padding: 18px 20px 22px;
       }
 
-      .help-modal-header,
-      .help-modal-body,
-      .help-modal-footer {
-        padding: 16px;
+      .steps-columns {
+        grid-template-columns: 1fr;
       }
 
-      .help-url-box {
+      .step-col {
+        border-right: none;
+        border-bottom: 1px solid var(--border-color);
+      }
+
+      .step-col:last-child {
+        border-bottom: none;
+      }
+    }
+
+    @media (max-width: 640px) {
+      body {
+        padding: 16px 14px 20px;
+      }
+
+      .hero-card {
+        padding: 24px 18px 22px;
+      }
+
+      .hero-title {
+        font-size: 1.4rem;
+      }
+
+      .magnet-card,
+      .url-example-bar,
+      .converter-input-row,
+      .converter-result {
         flex-direction: column;
         align-items: stretch;
       }
 
-      .help-modal-footer {
+      .cta-row {
         flex-direction: column;
-        align-items: stretch;
       }
 
-      .help-modal-actions {
+      .cta-row .btn {
         width: 100%;
-        margin-left: 0;
-        flex-direction: column;
       }
 
-      .help-modal-actions .btn {
+      .tabs-bar {
+        padding: 0 14px;
+      }
+
+      .tabs-links {
+        gap: 16px;
+        overflow-x: auto;
+        width: 100%;
+      }
+
+      .tabs-right {
+        display: none;
+      }
+
+      .dock-row {
+        justify-content: center;
+      }
+
+      .music-dock {
+        width: 100%;
+        justify-content: space-between;
+      }
+
+      .footer {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+      }
+
+      .footer-links {
+        justify-content: center;
+      }
+
+      .help-modal-footer {
+        flex-direction: column-reverse;
+        align-items: stretch;
+      }
+
+      .help-modal-footer .btn {
         width: 100%;
       }
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <!-- Header -->
-    <header class="header">
-      <div class="logo-text">
-        <div class="logo-title">Magnet2URL</div>
-        <div class="logo-subtitle">Redirecionador Seguro de Links Magnet</div>
-      </div>
-      <div class="security-badge">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-          <path d="M12,1L3,5V11C3,16.55 6.84,21.74 12,23C17.16,21.74 21,16.55 21,11V5L12,1M12,7C13.1,7 14,7.9 14,9C14,10.1 13.1,11 12,11C10.9,11 10,10.1 10,9C10,7.9 10.9,7 12,7M18,14.66C18,15.5 17.75,16.31 17.31,17H6.69C6.25,16.31 6,15.5 6,14.66V10.34C6,9.5 6.25,8.69 6.69,8H17.31C17.75,8.69 18,9.5 18,10.34V14.66Z"/>
+  <!-- Header -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-title">Magnet2URL</div>
+      <div class="brand-sub">Redirecionador Seguro de Links Magnet</div>
+    </div>
+    <div class="top-right">
+      <div class="trust-box">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          <path d="m9 12 2 2 4-4"/>
         </svg>
-        <span>Open Source • Sem Rastreamento • 100% Seguro</span>
+        <span>Open Source • Sem Rastreamento</span>
       </div>
-    </header>
+      <a href="#como-usar" class="nav-btn" onclick="return showHelp(event)">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="10"/>
+          <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/>
+          <line x1="12" y1="17" x2="12.01" y2="17"/>
+        </svg>
+        Como usar
+      </a>
+      <a href="https://github.com/Regirako/Magnet2URL" target="_blank" rel="noopener noreferrer" class="nav-btn">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/>
+        </svg>
+        GitHub
+      </a>
+    </div>
+  </header>
 
-    <!-- Main Content -->
-    <main class="main-content">
-      <!-- Status Section -->
-      <section class="status-section" id="statusSection">
-        <div class="status-content" id="statusContent">
-          <!-- Conteúdo será preenchido pelo JavaScript -->
+  <!-- Spotlight Stage -->
+  <main class="stage">
+    <section class="hero-card" id="statusSection">
+      <div class="mascot">
+        <img src="assets/regirako.png" alt="Regirako" onerror="this.style.display='none'" />
+      </div>
+      <div id="statusContent">
+        <!-- Preenchido via JavaScript -->
+      </div>
+    </section>
+
+    <section class="guide-panel" id="guidePanel">
+      <div class="tabs-bar">
+        <div class="tabs-links" role="tablist">
+          <button type="button" class="tab-item active" data-tab="solution" role="tab" aria-selected="true" onclick="switchTab('solution')">Guia de Solução</button>
+          <button type="button" class="tab-item" data-tab="generator" role="tab" aria-selected="false" onclick="switchTab('generator')">Gerador de URL</button>
+          <button type="button" class="tab-item" data-tab="privacy" role="tab" aria-selected="false" onclick="switchTab('privacy')">Privacidade e Clientes</button>
         </div>
-      </section>
+        <span class="tabs-right">Processamento 100% local</span>
+      </div>
 
-      <!-- Info Cards Grid -->
-      <div class="info-grid">
-        <div class="info-card">
-          <div class="info-card-icon">
-            <svg viewBox="0 0 24 24" fill="currentColor">
-              <path d="M12,1L3,5V11C3,16.55 6.84,21.74 12,23C17.16,21.74 21,16.55 21,11V5L12,1Z"/>
-            </svg>
+      <!-- Tab: Guia de Solução -->
+      <div class="tab-content active" id="tab-solution">
+        <div class="steps-columns">
+          <div class="step-col">
+            <div class="step-head">
+              <span class="step-num">1.</span>
+              <h4>Instale o cliente</h4>
+            </div>
+            <p>Baixe e instale um cliente torrent compatível, como o <a href="https://www.qbittorrent.org/download" target="_blank" rel="noopener noreferrer">qBittorrent</a> ou <a href="https://transmissionbt.com/" target="_blank" rel="noopener noreferrer">Transmission</a>.</p>
           </div>
-          <h3>Segurança Total</h3>
-          <p>Tudo ocorre localmente no seu navegador. Nenhum dado é enviado para servidores externos ou coletado.</p>
-        </div>
-
-        <div class="info-card">
-          <div class="info-card-icon">
-            <svg viewBox="0 0 24 24" fill="currentColor">
-              <path d="M14,2H6A2,2 0 0,0 4,4V20A2,2 0 0,0 6,22H18A2,2 0 0,0 20,20V8L14,2M18,20H6V4H13V9H18V20Z"/>
-            </svg>
+          <div class="step-col">
+            <div class="step-head">
+              <span class="step-num">2.</span>
+              <h4>Associe links magnet</h4>
+            </div>
+            <p>Durante a instalação, marque a opção para definir o aplicativo como padrão para links <code>magnet:</code>.</p>
           </div>
-          <h3>Código Aberto</h3>
-          <p>Transparência completa. Todo o código está <a href="https://github.com/Regirako/Magnet2URL" target="_blank" class="bold-text">disponível no GitHub</a> para auditoria e contribuições.</p>
-        </div>
-
-        <div class="info-card">
-          <div class="info-card-icon">
-            <svg viewBox="0 0 24 24" fill="currentColor">
-              <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/>
-            </svg>
+          <div class="step-col">
+            <div class="step-head">
+              <span class="step-num">3.</span>
+              <h4>Autorize e retorne</h4>
+            </div>
+            <p>Permita a abertura na janela do navegador e clique em <strong>Tentar Novamente</strong> acima.</p>
           </div>
-          <h3>Compatibilidade Universal</h3>
-          <p>Funciona com <span class="bold-text">qBittorrent</span>, Transmission e qualquer cliente que suporte links magnet.</p>
         </div>
       </div>
-    </main>
 
-    <!-- Footer -->
+      <!-- Tab: Gerador de URL -->
+      <div class="tab-content" id="tab-generator">
+        <div class="converter-pane">
+          <div class="converter-top">
+            <span class="converter-label">Cole um link <code>magnet:?</code> para gerar uma URL HTTPS compartilhável:</span>
+            <div class="mode-switch">
+              <button type="button" class="mode-btn active" id="modeUrlBtn" onclick="setGeneratorMode('url')">URL Direta</button>
+              <button type="button" class="mode-btn" id="modeMdBtn" onclick="setGeneratorMode('markdown')">Markdown (Discord / Notion)</button>
+            </div>
+          </div>
+          <div class="converter-input-row">
+            <input type="text" class="converter-input" id="magnetInput" placeholder="magnet:?xt=urn:btih:..." oninput="updateGeneratedUrl()" aria-label="Cole seu link magnet" />
+          </div>
+          <div class="converter-result empty" id="generatedBox">
+            <code id="generatedOutput">https://regirako.github.io/Magnet2URL/#magnet:?xt=...</code>
+            <div class="converter-actions">
+              <button type="button" class="copy-mini" id="copyGeneratedBtn" onclick="copyTextValue('generatedOutput', 'copyGeneratedBtn', 'Copiar')">
+                <svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                Copiar
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab: Privacidade e Clientes -->
+      <div class="tab-content" id="tab-privacy">
+        <div class="steps-columns">
+          <div class="step-col">
+            <div class="step-head">
+              <span class="step-num">•</span>
+              <h4>Segurança Total</h4>
+            </div>
+            <p>Tudo após <code>#</code> é processado localmente no navegador. Nenhum dado é enviado a servidores externos.</p>
+          </div>
+          <div class="step-col">
+            <div class="step-head">
+              <span class="step-num">•</span>
+              <h4>Código Aberto</h4>
+            </div>
+            <p>Transparência completa sob licença MIT no <a href="https://github.com/Regirako/Magnet2URL" target="_blank" rel="noopener noreferrer">GitHub</a> para auditoria e contribuições.</p>
+          </div>
+          <div class="step-col">
+            <div class="step-head">
+              <span class="step-num">•</span>
+              <h4>Compatibilidade</h4>
+            </div>
+            <p>Funciona com qBittorrent, Transmission, Deluge, WebTorrent e navegadores modernos.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Bottom Area: Music Dock cleanly above Footer divider -->
+  <div class="bottom-area">
+    <div class="dock-row">
+      <div class="music-dock" id="musicPlayer">
+        <div class="music-dock-avatar">
+          <img src="assets/regirako.png" alt="Regirako" onerror="this.style.display='none'" />
+        </div>
+        <div class="music-dock-meta">
+          <span class="music-dock-name" id="musicTrackName">Carregando...</span>
+          <span class="music-dock-sub" id="musicStatusLabel">Trilha ambiente</span>
+        </div>
+        <div class="mini-eq" id="visualizer" aria-hidden="true">
+          <span class="eq-bar"></span>
+          <span class="eq-bar"></span>
+          <span class="eq-bar"></span>
+          <span class="eq-bar"></span>
+        </div>
+        <button type="button" class="dock-skip" onclick="nextMusic()" title="Próxima faixa" aria-label="Próxima faixa">
+          <svg viewBox="0 0 24 24"><polygon points="5 4 15 12 5 20 5 4"/><line x1="19" y1="5" x2="19" y2="19"/></svg>
+        </button>
+        <button type="button" class="dock-btn" onclick="toggleMusic()" id="musicToggle" aria-label="Alternar música">
+          <svg viewBox="0 0 24 24"><line x1="10" y1="6" x2="10" y2="18"/><line x1="14" y1="6" x2="14" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+
     <footer class="footer">
       <div class="footer-links">
-        <a href="https://github.com/Regirako/Magnet2URL" target="_blank">GitHub</a>
+        <a href="https://github.com/Regirako/Magnet2URL" target="_blank" rel="noopener noreferrer">GitHub</a>
         <a href="#como-usar" onclick="return showHelp(event)">Como usar</a>
-        <a href="#" onclick="toggleMusic()" id="musicFooterBtn">Parar música</a>
+        <a href="#musica" onclick="return toggleMusic(event)" id="musicFooterBtn">Parar música</a>
       </div>
-      <div>
-        Magnet2URL © 2024 • Tecnologia Segura e Transparente
-      </div>
+      <div>Magnet2URL © 2026 • Tecnologia Segura e Transparente</div>
     </footer>
-
-    <!-- Sidebar -->
-    <aside class="sidebar">
-      <div class="tutorial-section hidden" id="tutorialSection">
-        <h3 class="section-title">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M12,2C6.48,2 2,6.48 2,12C2,17.52 6.48,22 12,22C17.52,22 22,17.52 22,12C22,6.48 17.52,2 12,2M12.5,17H11V13.5H7V12H11V7H12.5V12H17V13.5H12.5V17Z"/>
-          </svg>
-          Guia de Solução
-        </h3>
-        <div class="step">
-          <div class="step-number">1</div>
-          <div class="step-content">
-            <h4>Instalação do Cliente</h4>
-            <p>Baixe e instale um cliente de torrent como o <a href="https://sourceforge.net/projects/qbittorrent/files/qbittorrent-win32/" target="_blank" class="bold-text">qBittorrent</a>.</p>
-          </div>
-        </div>
-        <div class="step">
-          <div class="step-number">2</div>
-          <div class="step-content">
-            <h4>Configuração</h4>
-            <p>Durante a instalação, marque a opção para tornar o programa padrão para links magnet.</p>
-          </div>
-        </div>
-        <div class="step">
-          <div class="step-number">3</div>
-          <div class="step-content">
-            <h4>Retorno e Tentativa</h4>
-            <p>Volte a esta página e clique em "Tentar Novamente" para iniciar o download.</p>
-          </div>
-        </div>
-      </div>
-
-      <div class="music-player hidden" id="musicPlayer">
-        <h3 class="section-title">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M12,3V12.26C11.5,12.09 11,12 10.5,12C7.46,12 5,14.46 5,17.5C5,20.54 7.46,23 10.5,23C13.54,23 16,20.54 16,17.5V6H19V3H12Z"/>
-          </svg>
-          Player Musical
-        </h3>
-        <div class="music-controls">
-          <button class="music-btn" onclick="toggleMusic()" id="musicToggle">
-            <svg viewBox="0 0 24 24">
-              <path d="M14,19H18V5H14M6,19H10V5H6V19Z"/>
-            </svg>
-            Parar Música
-          </button>
-          <div class="visualizer-container">
-            <div class="visualizer" id="visualizer"></div>
-          </div>
-        </div>
-      </div>
-    </aside>
   </div>
 
-  <!-- Help Modal -->
+  <!-- Help Modal (Resumido, direto ao ponto, design Modelo 1) -->
   <div class="help-modal-overlay" id="helpModal" role="dialog" aria-modal="true" aria-labelledby="helpModalTitle" aria-hidden="true">
     <div class="help-modal">
       <div class="help-modal-header">
-        <div class="help-modal-title-group">
-          <div class="help-modal-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24">
-              <path d="M11,18H13V16H11V18M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M12,20C7.59,20 4,16.41 4,12C4,7.59 7.59,4 12,4C16.41,4 20,7.59 20,12C20,16.41 16.41,20 12,20M12,6A4,4 0 0,0 8,10H10A2,2 0 0,1 12,8A2,2 0 0,1 14,10C14,12 11,11.75 11,15H13C13,12.75 16,12.5 16,10A4,4 0 0,0 12,6Z"/>
-            </svg>
-          </div>
-          <div>
-            <h2 class="help-modal-title" id="helpModalTitle">Central de Ajuda • Magnet2URL</h2>
-            <p class="help-modal-subtitle">Como usar a URL e resolver falhas de redirecionamento automático</p>
-          </div>
-        </div>
-        <button type="button" class="help-modal-close" id="helpModalCloseBtn" onclick="closeHelp()" aria-label="Fechar janela de ajuda">
-          <svg viewBox="0 0 24 24">
-            <path d="M19,6.41L17.59,5L12,10.59L6.41,5L5,6.41L10.59,12L5,17.59L6.41,19L12,13.41L17.59,19L19,17.59L13.41,12L19,6.41Z"/>
-          </svg>
+        <h2 class="help-modal-title" id="helpModalTitle">Como resolver e usar</h2>
+        <button type="button" class="help-modal-close" id="helpModalCloseBtn" onclick="closeHelp()" aria-label="Fechar">
+          <svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
         </button>
       </div>
 
       <div class="help-modal-body">
-        <section class="help-block">
-          <div class="help-block-header">
-            <span class="help-block-badge">Solução</span>
-            <h3 class="help-block-title">O cliente torrent não abriu? Resolva em 3 passos</h3>
-          </div>
-          <div class="help-steps">
-            <div class="help-step-item">
-              <div class="help-step-num">1</div>
-              <div class="help-step-text">
-                <h4>Instale um cliente torrent compatível</h4>
-                <p>Seu sistema precisa de um programa capaz de abrir links magnet, como o <a href="https://www.qbittorrent.org/download" target="_blank" rel="noopener noreferrer">qBittorrent</a>, <a href="https://transmissionbt.com/" target="_blank" rel="noopener noreferrer">Transmission</a> ou <a href="https://deluge-torrent.org/" target="_blank" rel="noopener noreferrer">Deluge</a>.</p>
-              </div>
-            </div>
-            <div class="help-step-item">
-              <div class="help-step-num">2</div>
-              <div class="help-step-text">
-                <h4>Associe o protocolo <code>magnet:</code> ao aplicativo</h4>
-                <p>Durante a instalação, marque a opção para definir o cliente como padrão para links magnet (no Windows, verifique em <em>Configurações → Aplicativos padrão → Escolher padrões por tipo de link</em>).</p>
-              </div>
-            </div>
-            <div class="help-step-item">
-              <div class="help-step-num">3</div>
-              <div class="help-step-text">
-                <h4>Autorize a abertura no navegador e tente novamente</h4>
-                <p>Ao tentar abrir, o navegador pode perguntar se deseja abrir o aplicativo externo. Clique em <strong>Abrir</strong> e marque <em>Sempre permitir</em> para redirecionar automaticamente.</p>
-              </div>
-            </div>
-          </div>
-        </section>
+        <div>
+          <h3 class="help-section-title">Se o cliente torrent não abriu</h3>
+          <ol class="help-list">
+            <li><span class="num">1.</span><span>Instale um cliente compatível, como <a href="https://www.qbittorrent.org/download" target="_blank" rel="noopener noreferrer">qBittorrent</a> ou <a href="https://transmissionbt.com/" target="_blank" rel="noopener noreferrer">Transmission</a>.</span></li>
+            <li><span class="num">2.</span><span>Defina o programa como padrão para links <code>magnet:</code> na instalação ou nas configurações do sistema.</span></li>
+            <li><span class="num">3.</span><span>Clique em <strong>Abrir</strong> quando o navegador solicitar permissão e tente novamente.</span></li>
+          </ol>
+        </div>
 
-        <section class="help-block">
-          <div class="help-block-header">
-            <span class="help-block-badge">Formato</span>
-            <h3 class="help-block-title">Como criar sua URL clicável</h3>
-          </div>
-          <div class="help-steps">
-            <div class="help-step-item">
-              <div class="help-step-num">1</div>
-              <div class="help-step-text">
-                <h4>Anexe o link magnet após o símbolo <code>#</code></h4>
-                <p>Copie seu link começando por <code>magnet:?</code> e cole logo após a barra e cerquilha da URL do site. Tudo após <code>#</code> permanece apenas no seu navegador.</p>
-              </div>
-            </div>
-          </div>
+        <div class="help-divider"></div>
+
+        <div>
+          <h3 class="help-section-title">Como criar uma URL clicável</h3>
+          <ol class="help-list">
+            <li><span class="num">•</span><span>Cole seu link <code>magnet:?</code> logo após o <code>#</code> na URL do site (ou use a aba <strong>Gerador de URL</strong>).</span></li>
+          </ol>
           <div class="help-url-box">
-            <code class="help-url-code" id="helpExampleUrl">https://regirako.github.io/Magnet2URL/#magnet:?xt=urn:btih:EXEMPLO123456789...</code>
-            <button type="button" class="help-copy-btn" id="helpCopyBtn" onclick="copyHelpExample()">Copiar exemplo</button>
+            <code id="helpExampleUrl">https://regirako.github.io/Magnet2URL/#magnet:?xt=urn:btih:...</code>
+            <button type="button" class="copy-mini" id="helpCopyBtn" onclick="copyTextValue('helpExampleUrl', 'helpCopyBtn', 'Copiar')">Copiar</button>
           </div>
-          <p class="help-tip">
-            <strong>Dica:</strong> Links magnet completos com hash (<code>xt</code>), nome (<code>dn</code>) e trackers (<code>tr</code>) são reconhecidos com mais precisão pelo seu cliente torrent.
-          </p>
-        </section>
+        </div>
       </div>
 
       <div class="help-modal-footer">
-        <span class="help-modal-note">Processamento 100% local • Sem rastreamento</span>
-        <div class="help-modal-actions">
-          <button type="button" class="btn btn-secondary" onclick="closeHelp()">Fechar</button>
-          <button type="button" class="btn btn-primary hidden" id="helpModalRetryBtn" onclick="redirecionar(); closeHelp();">Tentar Novamente</button>
-        </div>
+        <button type="button" class="btn btn-secondary" onclick="closeHelp()">Fechar</button>
+        <button type="button" class="btn btn-primary hidden" id="helpModalRetryBtn" onclick="redirecionar(); closeHelp();">Tentar Novamente</button>
       </div>
     </div>
   </div>
 
   <!-- Audio Element -->
-  <audio id="bg-audio" loop autoplay>
-    <source src="" type="audio/mpeg">
-    Seu navegador não suporta o elemento de áudio.
-  </audio>
+  <audio id="bg-audio" loop autoplay preload="auto"></audio>
 
   <script>
+    const BASE_URL = "https://regirako.github.io/Magnet2URL/#";
     let magnetLink = "";
     let audio;
     let context, analyser, source;
     let visualizerBars = [];
-    let isMusicPlaying = true;
+    let isMusicPlaying = false;
+    let userPausedMusic = false;
     let animationId = null;
+    let generatorMode = "url";
+    let currentTrackIndex = 0;
+    let failedTracks = new Set();
 
     const musicList = [
       'assets/tokyo.mp3',
@@ -1666,9 +1356,207 @@
       'assets/kenner.mp3'
     ];
 
-    function getRandomMusic() {
-      const index = Math.floor(Math.random() * musicList.length);
-      return musicList[index];
+    function escapeHtml(str) {
+      return str
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function parseMagnetInfo(uri) {
+      if (!uri || !uri.startsWith("magnet:?")) return null;
+      const query = uri.slice(8);
+      const params = new URLSearchParams(query);
+      const rawName = params.get("dn");
+      const xtList = params.getAll("xt");
+      const trackers = params.getAll("tr");
+      let hash = "";
+
+      if (xtList.length > 0) {
+        const xt = xtList[0];
+        const parts = xt.split(":");
+        hash = parts[parts.length - 1] || xt;
+      }
+
+      return {
+        name: rawName ? rawName.trim() : "Link Magnet detectado",
+        hash: hash,
+        trackerCount: trackers.length
+      };
+    }
+
+    function getTrackDisplayName(path) {
+      return path ? path.split('/').pop() : 'Áudio';
+    }
+
+    function pickInitialTrack() {
+      currentTrackIndex = Math.floor(Math.random() * musicList.length);
+      return musicList[currentTrackIndex];
+    }
+
+    function updateMusicUI(playing, blocked = false) {
+      const toggleBtn = document.getElementById('musicToggle');
+      const footerBtn = document.getElementById('musicFooterBtn');
+      const statusLabel = document.getElementById('musicStatusLabel');
+      const statusSection = document.getElementById('statusSection');
+
+      if (playing) {
+        if (toggleBtn) {
+          toggleBtn.innerHTML = `<svg viewBox="0 0 24 24"><line x1="10" y1="6" x2="10" y2="18"/><line x1="14" y1="6" x2="14" y2="18"/></svg>`;
+          toggleBtn.setAttribute('aria-label', 'Parar música');
+        }
+        if (footerBtn) footerBtn.textContent = 'Parar música';
+        if (statusLabel) statusLabel.textContent = 'Trilha ambiente';
+        if (statusSection) statusSection.classList.add('music-playing');
+      } else {
+        if (toggleBtn) {
+          toggleBtn.innerHTML = `<svg viewBox="0 0 24 24"><polygon points="6 4 20 12 6 20 6 4"/></svg>`;
+          toggleBtn.setAttribute('aria-label', 'Tocar música');
+        }
+        if (footerBtn) footerBtn.textContent = 'Tocar música';
+        if (statusLabel) statusLabel.textContent = blocked ? 'Clique para ativar som' : 'Pausada';
+        if (statusSection) statusSection.classList.remove('music-playing');
+      }
+    }
+
+    function setupAudioVisualizer() {
+      try {
+        if (!context) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return;
+          context = new AudioCtx();
+          analyser = context.createAnalyser();
+          source = context.createMediaElementSource(audio);
+          source.connect(analyser);
+          analyser.connect(context.destination);
+          analyser.fftSize = 128;
+        }
+        if (context.state === 'suspended') {
+          context.resume().catch(() => {});
+        }
+        visualizerBars = Array.from(document.querySelectorAll('#visualizer .eq-bar'));
+        if (!animationId) animateVisualizer();
+      } catch (e) {
+        console.warn('Web Audio API indisponível:', e);
+      }
+    }
+
+    function animateVisualizer() {
+      if (!analyser || !isMusicPlaying || !audio || audio.paused) {
+        if (animationId) {
+          cancelAnimationFrame(animationId);
+          animationId = null;
+        }
+        visualizerBars.forEach((bar) => { bar.style.height = '22%'; });
+        return;
+      }
+
+      const bufferLength = analyser.frequencyBinCount;
+      const dataArray = new Uint8Array(bufferLength);
+      analyser.getByteFrequencyData(dataArray);
+
+      visualizerBars.forEach((bar, i) => {
+        const idx = Math.min(bufferLength - 1, Math.floor((i + 1) * (bufferLength / (visualizerBars.length + 2))));
+        const value = dataArray[idx] || 0;
+        const height = 22 + (value / 255) * 78;
+        bar.style.height = `${height}%`;
+      });
+
+      animationId = requestAnimationFrame(animateVisualizer);
+    }
+
+    function attemptPlay(fromGesture = false) {
+      if (!audio || userPausedMusic) return;
+
+      if (fromGesture && context && context.state === 'suspended') {
+        context.resume().catch(() => {});
+      }
+
+      const playPromise = audio.play();
+      if (playPromise !== undefined) {
+        playPromise.then(() => {
+          isMusicPlaying = true;
+          updateMusicUI(true, false);
+          setupAudioVisualizer();
+          detachAutoplayUnlock();
+        }).catch(() => {
+          isMusicPlaying = false;
+          updateMusicUI(false, true);
+        });
+      }
+    }
+
+    function handleFirstGesture() {
+      if (!userPausedMusic && audio && audio.paused) {
+        attemptPlay(true);
+      }
+    }
+
+    function attachAutoplayUnlock() {
+      ['pointerdown', 'keydown', 'touchstart', 'click'].forEach((evt) => {
+        document.addEventListener(evt, handleFirstGesture, { capture: true, passive: true });
+      });
+    }
+
+    function detachAutoplayUnlock() {
+      ['pointerdown', 'keydown', 'touchstart', 'click'].forEach((evt) => {
+        document.removeEventListener(evt, handleFirstGesture, { capture: true });
+      });
+    }
+
+    function loadTrack(index) {
+      currentTrackIndex = (index + musicList.length) % musicList.length;
+      const src = musicList[currentTrackIndex];
+      audio.src = src;
+      const trackLabel = document.getElementById('musicTrackName');
+      if (trackLabel) trackLabel.textContent = getTrackDisplayName(src);
+    }
+
+    function startMusic() {
+      audio = document.getElementById('bg-audio');
+      audio.volume = 0.4;
+
+      audio.addEventListener('error', () => {
+        failedTracks.add(currentTrackIndex);
+        if (failedTracks.size < musicList.length) {
+          loadTrack(currentTrackIndex + 1);
+          if (!userPausedMusic) attemptPlay(false);
+        }
+      });
+
+      pickInitialTrack();
+      loadTrack(currentTrackIndex);
+      attachAutoplayUnlock();
+      attemptPlay(false);
+    }
+
+    function nextMusic() {
+      if (!audio) return;
+      userPausedMusic = false;
+      loadTrack(currentTrackIndex + 1);
+      attemptPlay(true);
+    }
+
+    function toggleMusic(event) {
+      if (event) event.preventDefault();
+      if (!audio) return false;
+
+      if (!audio.paused) {
+        userPausedMusic = true;
+        audio.pause();
+        isMusicPlaying = false;
+        updateMusicUI(false, false);
+        if (animationId) {
+          cancelAnimationFrame(animationId);
+          animationId = null;
+        }
+      } else {
+        userPausedMusic = false;
+        attemptPlay(true);
+      }
+      return false;
     }
 
     function redirecionar() {
@@ -1677,133 +1565,105 @@
       }
     }
 
-    function toggleMusic() {
-      if (!audio) return;
-      
-      if (!audio.paused) {
-        audio.pause();
-        isMusicPlaying = false;
-        document.getElementById('musicToggle').innerHTML = `
-          <svg viewBox="0 0 24 24">
-            <path d="M8,5.14V19.14L19,12.14L8,5.14Z"/>
-          </svg>
-          Tocar Música
-        `;
-        document.getElementById('musicFooterBtn').textContent = 'Tocar música';
-        
-        // Remove a classe de música tocando do avatar
-        const statusSection = document.getElementById('statusSection');
-        if (statusSection) {
-          statusSection.classList.remove('music-playing');
-        }
-        
-        // Para a animação quando a música pausa
-        if (animationId) {
-          cancelAnimationFrame(animationId);
-          animationId = null;
-        }
-      } else {
-        audio.play();
-        isMusicPlaying = true;
-        document.getElementById('musicToggle').innerHTML = `
-          <svg viewBox="0 0 24 24">
-            <path d="M14,19H18V5H14M6,19H10V5H6V19Z"/>
-          </svg>
-          Parar Música
-        `;
-        document.getElementById('musicFooterBtn').textContent = 'Parar música';
-        
-        // Adiciona a classe de música tocando ao avatar
-        const statusSection = document.getElementById('statusSection');
-        if (statusSection) {
-          statusSection.classList.add('music-playing');
-        }
-        
-        if (!context) setupAudioVisualizer();
-        else animateVisualizer(); // Reinicia a animação
+    function switchTab(tabName) {
+      document.querySelectorAll('.tab-item').forEach((btn) => {
+        const active = btn.dataset.tab === tabName;
+        btn.classList.toggle('active', active);
+        btn.setAttribute('aria-selected', active ? 'true' : 'false');
+      });
+      document.querySelectorAll('.tab-content').forEach((pane) => {
+        pane.classList.toggle('active', pane.id === `tab-${tabName}`);
+      });
+      if (tabName === 'generator') {
+        const input = document.getElementById('magnetInput');
+        if (input) input.focus();
       }
     }
 
-    function setupAudioVisualizer() {
-      try {
-        context = new (window.AudioContext || window.webkitAudioContext)();
-        analyser = context.createAnalyser();
-        source = context.createMediaElementSource(audio);
-        source.connect(analyser);
-        analyser.connect(context.destination);
-        
-        analyser.fftSize = 256;
-        const bufferLength = analyser.frequencyBinCount;
-        
-        const visualizer = document.getElementById('visualizer');
-        visualizer.innerHTML = '';
-        visualizerBars = [];
-        
-        const barCount = 16;
-        for (let i = 0; i < barCount; i++) {
-          const bar = document.createElement('div');
-          bar.className = 'visualizer-bar';
-          bar.style.height = '20%';
-          visualizer.appendChild(bar);
-          visualizerBars.push(bar);
-        }
-        
-        animateVisualizer();
-        
-        // Adiciona a classe de música tocando ao avatar
-        const statusSection = document.getElementById('statusSection');
-        if (statusSection) {
-          statusSection.classList.add('music-playing');
-        }
-      } catch (e) {
-        console.warn('Web Audio API não suportada:', e);
-      }
+    function openGenerator() {
+      switchTab('generator');
+      const panel = document.getElementById('guidePanel');
+      if (panel) panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     }
 
-    function animateVisualizer() {
-      if (!analyser || !isMusicPlaying || audio.paused) {
-        // Se a música não está tocando, para a animação
-        if (animationId) {
-          cancelAnimationFrame(animationId);
-          animationId = null;
-        }
+    function setGeneratorMode(mode) {
+      generatorMode = mode;
+      document.getElementById('modeUrlBtn').classList.toggle('active', mode === 'url');
+      document.getElementById('modeMdBtn').classList.toggle('active', mode === 'markdown');
+      updateGeneratedUrl();
+    }
+
+    function updateGeneratedUrl() {
+      const input = document.getElementById('magnetInput');
+      const box = document.getElementById('generatedBox');
+      const output = document.getElementById('generatedOutput');
+      if (!input || !box || !output) return;
+
+      const raw = input.value.trim();
+      if (!raw || !raw.startsWith("magnet:?")) {
+        box.classList.add('empty');
+        output.textContent = raw
+          ? "Cole um link válido começando com magnet:?"
+          : "https://regirako.github.io/Magnet2URL/#magnet:?xt=...";
         return;
       }
-      
-      const bufferLength = analyser.frequencyBinCount;
-      const dataArray = new Uint8Array(bufferLength);
-      analyser.getByteFrequencyData(dataArray);
-      
-      visualizerBars.forEach((bar, i) => {
-        const value = dataArray[Math.floor(i * bufferLength / visualizerBars.length)];
-        const height = 15 + (value / 255) * 70;
-        bar.style.height = `${height}%`;
-        bar.style.opacity = 0.5 + (value / 255) * 0.5;
-        
-        // Adiciona cor gradiente dinâmica baseada na intensidade
-        const intensity = value / 255;
-        const hue = 30 + (intensity * 20); // Varia entre laranja e amarelo
-        bar.style.background = `linear-gradient(to top, 
-          hsl(${hue}, 100%, 50%), 
-          hsl(${hue + 10}, 100%, 60%), 
-          hsl(${hue + 20}, 100%, 70%))`;
-        bar.style.boxShadow = `0 0 ${8 + intensity * 8}px rgba(255, ${107 + intensity * 100}, 0, ${0.5 + intensity * 0.3})`;
-      });
-      
-      animationId = requestAnimationFrame(animateVisualizer);
+
+      box.classList.remove('empty');
+      const finalUrl = BASE_URL + raw;
+      if (generatorMode === 'markdown') {
+        const info = parseMagnetInfo(raw);
+        const label = info && info.name !== "Link Magnet detectado" ? info.name : "Baixar via Magnet2URL";
+        output.textContent = `[${label}](${finalUrl})`;
+      } else {
+        output.textContent = finalUrl;
+      }
     }
 
-    function createSpinner() {
-      const spinner = document.createElement('div');
-      spinner.className = 'spinner';
-      return spinner;
+    function copyRawValue(text, btnId, defaultLabel) {
+      const btn = document.getElementById(btnId);
+      if (!text || !btn) return;
+
+      const markCopied = () => {
+        const originalHtml = btn.innerHTML;
+        btn.textContent = 'Copiado!';
+        setTimeout(() => {
+          btn.innerHTML = originalHtml;
+        }, 1800);
+      };
+
+      const fallbackCopy = () => {
+        const temp = document.createElement('textarea');
+        temp.value = text;
+        temp.style.position = 'fixed';
+        temp.style.opacity = '0';
+        document.body.appendChild(temp);
+        temp.select();
+        try {
+          if (document.execCommand('copy')) {
+            markCopied();
+          }
+        } finally {
+          document.body.removeChild(temp);
+        }
+      };
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(markCopied).catch(fallbackCopy);
+      } else {
+        fallbackCopy();
+      }
     }
 
-    function showTutorial() {
-      document.getElementById('tutorialSection').classList.remove('hidden');
-      document.getElementById('musicPlayer').classList.remove('hidden');
-      document.getElementById('tutorialSection').classList.add('fade-in');
-      document.getElementById('musicPlayer').classList.add('fade-in');
+    function copyTextValue(elId, btnId, defaultLabel) {
+      const el = document.getElementById(elId);
+      if (!el) return;
+      copyRawValue(el.textContent.trim(), btnId, defaultLabel);
+    }
+
+    function copyCurrentMagnet() {
+      if (magnetLink) {
+        copyRawValue(magnetLink, 'copyMagnetBtn', 'Copiar link');
+      }
     }
 
     function showHelp(event) {
@@ -1832,194 +1692,148 @@
       }
     }
 
-    function copyHelpExample() {
-      const exampleEl = document.getElementById('helpExampleUrl');
-      const copyBtn = document.getElementById('helpCopyBtn');
-      if (!exampleEl || !copyBtn) return;
-
-      const text = exampleEl.textContent.trim();
-      const markCopied = () => {
-        copyBtn.textContent = 'Copiado!';
-        setTimeout(() => {
-          copyBtn.textContent = 'Copiar exemplo';
-        }, 2000);
-      };
-
-      const fallbackCopy = () => {
-        const temp = document.createElement('textarea');
-        temp.value = text;
-        temp.style.position = 'fixed';
-        temp.style.opacity = '0';
-        document.body.appendChild(temp);
-        temp.select();
-        try {
-          if (document.execCommand('copy')) {
-            markCopied();
-          }
-        } finally {
-          document.body.removeChild(temp);
-        }
-      };
-
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(markCopied).catch(fallbackCopy);
-      } else {
-        fallbackCopy();
-      }
-    }
-
     document.addEventListener('keydown', (event) => {
-      if (event.key === 'Escape') {
-        closeHelp();
-      }
+      if (event.key === 'Escape') closeHelp();
     });
 
     const helpModalOverlay = document.getElementById('helpModal');
     if (helpModalOverlay) {
       helpModalOverlay.addEventListener('click', (event) => {
-        if (event.target === helpModalOverlay) {
-          closeHelp();
-        }
+        if (event.target === helpModalOverlay) closeHelp();
       });
     }
 
-    function updateStatusCard(title, description, showSpinner = false, showButton = false) {
-      const statusSection = document.getElementById('statusSection');
-      const statusContent = document.getElementById('statusContent');
-      
-      statusSection.className = 'status-section fade-in';
-      
-      let content = `
-        <div class="status-avatar-container">
-          <img src="assets/regirako.png" alt="Regirako" class="status-avatar" onerror="this.style.display='none'; document.querySelector('.status-avatar-container').innerHTML = '<svg class=\\'status-icon\\' viewBox=\\'0 0 24 24\\'><path d=\\'M10,17L5,12L6.41,10.58L10,14.17L17.59,6.58L19,8M12,2A10,10 0 0,1 22,12A10,10 0 0,1 12,22A10,10 0 0,1 2,12A10,10 0 0,1 12,2Z\\'/></svg>'">
-        </div>
-        <div class="status-text">
-          <h1 class="status-title">${title}</h1>
-          <p class="status-description">${description}</p>
+    function renderMagnetCard(uri) {
+      const info = parseMagnetInfo(uri);
+      if (!info) return '';
+
+      const metaParts = [];
+      if (info.hash) metaParts.push(`btih:${escapeHtml(info.hash)}`);
+      if (info.trackerCount > 0) {
+        metaParts.push(`${info.trackerCount} ${info.trackerCount === 1 ? 'tracker' : 'trackers'}`);
+      }
+      const metaLine = metaParts.join(' • ') || 'Protocolo magnet válido';
+
+      return `
+        <div class="magnet-card">
+          <div class="magnet-left">
+            <svg class="magnet-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+              <polyline points="14 2 14 8 20 8"/>
+              <path d="M12 18v-6"/>
+              <path d="m9 15 3 3 3-3"/>
+            </svg>
+            <div style="min-width:0;">
+              <div class="magnet-name">${escapeHtml(info.name)}</div>
+              <div class="magnet-meta">${metaLine}</div>
+            </div>
+          </div>
+          <button type="button" class="copy-mini" id="copyMagnetBtn" onclick="copyCurrentMagnet()">
+            <svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            Copiar link
+          </button>
         </div>
       `;
-      
-      if (showSpinner) {
-        content += '<div class="spinner"></div>';
-        statusSection.classList.add('status-success');
+    }
+
+    function updateStatusCard(title, description, showSpinner = false, showFailedActions = false) {
+      const statusContent = document.getElementById('statusContent');
+      if (!statusContent) return;
+
+      const hasMagnet = magnetLink.startsWith("magnet:?");
+      let html = `
+        <h1 class="hero-title">${title}</h1>
+        <p class="hero-desc">${description}</p>
+      `;
+
+      if (hasMagnet) {
+        html += renderMagnetCard(magnetLink);
+      } else {
+        html += `
+          <div class="url-example-bar">
+            <code id="homeExampleUrl">https://regirako.github.io/Magnet2URL/#magnet:?xt=urn:btih:EXEMPLO123456789...</code>
+            <button type="button" class="copy-mini" id="homeCopyBtn" onclick="copyTextValue('homeExampleUrl', 'homeCopyBtn', 'Copiar')">Copiar</button>
+          </div>
+        `;
       }
-      
-      if (showButton) {
-        content += `
-          <div class="status-actions">
-            <button class="btn btn-primary" onclick="redirecionar()">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M14,12L10,8V11H2V13H10V16M20,18V6C20,4.89 19.1,4 18,4H6A2,2 0 0,0 4,6V9H6V6H18V18H6V15H4V18A2,2 0 0,0 6,20H18A2,2 0 0,0 20,18Z"/>
-              </svg>
+
+      if (showSpinner) {
+        html += `<div class="spinner" aria-label="Redirecionando"></div>`;
+      }
+
+      if (showFailedActions) {
+        html += `
+          <div class="cta-row">
+            <button type="button" class="btn btn-primary" onclick="redirecionar()">
+              <svg viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
               Tentar Novamente
             </button>
-            <button class="btn btn-secondary" onclick="showHelp(event)">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M15.07,11.25L14.17,12.17C13.45,12.89 13,13.5 13,15H11V14.5C11,13.39 11.45,12.39 12.17,11.67L13.41,10.41C13.78,10.05 14,9.55 14,9C14,7.89 13.1,7 12,7A2,2 0 0,0 10,9H8A4,4 0 0,1 12,5A4,4 0 0,1 16,9C16,9.88 15.64,10.67 15.07,11.25M13,19H11V17H13M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12C22,6.47 17.5,2 12,2Z"/>
-              </svg>
+            <button type="button" class="btn btn-secondary" onclick="showHelp(event)">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
               Ajuda
+            </button>
+            <button type="button" class="btn btn-subtle" onclick="openGenerator()">
+              <svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+              Gerar URL
             </button>
           </div>
         `;
-        statusSection.classList.add('status-error');
-      }
-      
-      statusContent.innerHTML = content;
-      
-      // Adiciona exemplo de código se não houver magnet link
-      if (!magnetLink.startsWith("magnet:?")) {
-        const example = document.createElement('div');
-        example.className = 'code-example';
-        example.innerHTML = `
-          <p style="color: var(--text-secondary); margin-bottom: 8px; font-size: 0.8rem;">Exemplo de URL com link magnet:</p>
-          <code>https://regirako.github.io/Magnet2URL/#magnet:?xt=urn:btih:EXEMPLO123456789...</code>
+      } else if (!hasMagnet) {
+        html += `
+          <div class="cta-row">
+            <button type="button" class="btn btn-primary" onclick="openGenerator()">
+              <svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+              Gerar URL HTTPS
+            </button>
+            <button type="button" class="btn btn-secondary" onclick="showHelp(event)">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+              Como usar
+            </button>
+          </div>
         `;
-        statusContent.appendChild(example);
       }
-      
-      // Se a música está tocando, adiciona a classe de animação
-      if (isMusicPlaying && !audio.paused) {
-        statusSection.classList.add('music-playing');
-      }
+
+      statusContent.innerHTML = html;
     }
 
-    function startMusic() {
-      const musicSrc = getRandomMusic();
-      audio = document.getElementById('bg-audio');
-      audio.src = musicSrc;
-      audio.volume = 0.4;
-      audio.autoplay = true;
-      
-      const playPromise = audio.play();
-      
-      if (playPromise !== undefined) {
-        playPromise.then(() => {
-          isMusicPlaying = true;
-          document.getElementById('musicToggle').innerHTML = `
-            <svg viewBox="0 0 24 24">
-              <path d="M14,19H18V5H14M6,19H10V5H6V19Z"/>
-            </svg>
-            Parar Música
-          `;
-          document.getElementById('musicFooterBtn').textContent = 'Parar música';
-          
-          // Adiciona a classe de música tocando ao avatar
-          const statusSection = document.getElementById('statusSection');
-          if (statusSection) {
-            statusSection.classList.add('music-playing');
-          }
-          
-          setupAudioVisualizer();
-        }).catch(error => {
-          console.log('Reprodução automática bloqueada:', error);
-          document.getElementById('musicToggle').innerHTML = `
-            <svg viewBox="0 0 24 24">
-              <path d="M8,5.14V19.14L19,12.14L8,5.14Z"/>
-            </svg>
-            Tocar Música
-          `;
-          document.getElementById('musicFooterBtn').textContent = 'Tocar música';
-          isMusicPlaying = false;
-        });
+    function initApp() {
+      try {
+        magnetLink = decodeURIComponent(window.location.hash.substring(1));
+      } catch (e) {
+        magnetLink = window.location.hash.substring(1);
       }
-    }
-
-    window.onload = () => {
-      magnetLink = decodeURIComponent(window.location.hash.substring(1));
 
       startMusic();
 
       if (magnetLink.startsWith("magnet:?")) {
         updateStatusCard(
           'Redirecionando...',
-          'Iniciando transferência para seu cliente de torrent',
-          true
+          'Iniciando transferência para seu cliente de torrent.',
+          true,
+          false
         );
 
-        window.location.href = magnetLink;
+        redirecionar();
 
         setTimeout(() => {
           updateStatusCard(
             'Redirecionamento Não Efetuado',
-            'O cliente de torrent não foi iniciado automaticamente. Siga as instruções na barra lateral para configurar.',
+            'O navegador não iniciou o cliente torrent automaticamente. Confira se há um aplicativo associado ao protocolo <code>magnet:</code> e tente novamente.',
             false,
             true
           );
-          
-          showTutorial();
-          
         }, 3000);
-
       } else {
         updateStatusCard(
           'Pronto para Redirecionar',
-          'Adicione um link magnet à URL para iniciar o download automaticamente',
+          'Anexe um link <code>magnet:?</code> após o símbolo <code>#</code> na URL ou crie um link abaixo.',
+          false,
           false
         );
-        
-        showTutorial();
       }
-    };
+    }
+
+    window.addEventListener('DOMContentLoaded', initApp);
   </script>
 </body>
 </html>

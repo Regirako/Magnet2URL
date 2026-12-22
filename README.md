@@ -28,6 +28,8 @@ Plataformas como **Discord**, **Notion**, **Telegram** e diversos editores de te
 
 ## Como usar
 
+Você pode montar o link diretamente pelo **Gerador de URL** na própria página ou seguir o formato abaixo:
+
 1. Utilize a URL base da aplicação seguida do caractere `#`:
 
    ```text
