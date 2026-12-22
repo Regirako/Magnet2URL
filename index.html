@@ -1095,7 +1095,7 @@
 
     .help-modal {
       width: 100%;
-      max-width: 560px;
+      max-width: 600px;
       max-height: min(90vh, 90dvh);
       background: var(--bg-secondary);
       border: 1px solid var(--border-light);
@@ -1217,23 +1217,59 @@
     .help-url-box {
       margin-top: 10px;
       background: var(--bg-primary);
-      border: 1px solid var(--border-color);
+      border: 1px solid var(--border-light);
       border-radius: 9px;
-      padding: 10px 14px;
+      padding: 8px 10px 8px 14px;
       display: flex;
       align-items: center;
-      justify-content: space-between;
       gap: 10px;
+      transition: border-color 0.2s ease;
     }
 
-    .help-url-box code {
+    .help-url-box:focus-within {
+      border-color: var(--accent-amber);
+    }
+
+    .help-url-compose {
+      display: flex;
+      align-items: center;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .help-url-prefix {
+      font-family: 'Consolas', 'Monaco', monospace;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+      user-select: all;
+      flex-shrink: 0;
+    }
+
+    .help-url-input {
+      flex: 1;
+      min-width: 80px;
+      background: transparent;
+      border: none;
+      outline: none;
       font-family: 'Consolas', 'Monaco', monospace;
       font-size: 0.8rem;
       color: var(--accent-amber);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      min-width: 0;
+    }
+
+    .help-url-input::placeholder {
+      color: rgba(255, 149, 0, 0.45);
+    }
+
+    .help-url-hint {
+      margin-top: 6px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      min-height: 1.15em;
+    }
+
+    .help-url-hint.warn {
+      color: var(--accent-amber);
     }
 
     .help-modal-footer {
@@ -1389,6 +1425,24 @@
 
       .tabs-right {
         display: none;
+      }
+
+      .help-url-box {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 10px 12px;
+      }
+
+      .help-url-compose {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 4px;
+      }
+
+      .help-url-prefix {
+        font-size: 0.74rem;
+        white-space: normal;
+        word-break: break-all;
       }
 
       .help-modal-footer {
@@ -1643,20 +1697,24 @@
         <div class="help-divider"></div>
 
         <div>
-          <h3 class="help-section-title">Como criar uma URL clicável</h3>
+          <h3 class="help-section-title">Como criar ou testar uma URL</h3>
           <ol class="help-list">
-            <li><span class="num">•</span><span>Cole seu link <code>magnet:?</code> logo após o <code>#</code> na URL do site (ou use a aba <strong>Gerador de URL</strong>).</span></li>
+            <li><span class="num">•</span><span>Cole seu link <code>magnet:?</code> após o <code>#</code> abaixo e clique em <strong>Copiar</strong> ou <strong>Tentar Novamente</strong>:</span></li>
           </ol>
           <div class="help-url-box">
-            <code id="helpExampleUrl">https://regirako.github.io/Magnet2URL/#magnet:?xt=urn:btih:...</code>
-            <button type="button" class="copy-mini" id="helpCopyBtn" onclick="copyTextValue('helpExampleUrl', 'helpCopyBtn')">Copiar</button>
+            <div class="help-url-compose">
+              <span class="help-url-prefix">https://regirako.github.io/Magnet2URL/#</span>
+              <input type="text" class="help-url-input" id="helpMagnetInput" placeholder="magnet:?xt=urn:btih:..." oninput="onHelpMagnetInput()" aria-label="Link magnet após o prefixo" />
+            </div>
+            <button type="button" class="copy-mini" id="helpCopyBtn" onclick="copyHelpFullUrl()">Copiar</button>
           </div>
+          <div class="help-url-hint" id="helpUrlHint"></div>
         </div>
       </div>
 
       <div class="help-modal-footer">
         <button type="button" class="btn btn-secondary" onclick="closeHelp()">Fechar</button>
-        <button type="button" class="btn btn-primary hidden" id="helpModalRetryBtn" onclick="redirecionar(); closeHelp();">Tentar Novamente</button>
+        <button type="button" class="btn btn-primary hidden" id="helpModalRetryBtn" onclick="retryFromHelpModal()">Tentar Novamente</button>
       </div>
     </div>
   </div>
@@ -1678,6 +1736,7 @@
     let failedTracks = new Set();
     let savedVolume = 40;
     let lastNonZeroVolume = 40;
+    let redirectTimerId = null;
 
     const musicList = [
       'assets/tokyo.mp3',
@@ -2047,19 +2106,90 @@
       }
     }
 
+    function normalizeHelpMagnetInput(raw) {
+      const trimmed = (raw || '').trim();
+      const hashMagnetIdx = trimmed.indexOf('#magnet:?');
+      if (hashMagnetIdx !== -1) {
+        return trimmed.slice(hashMagnetIdx + 1);
+      }
+      return trimmed;
+    }
+
+    function onHelpMagnetInput() {
+      const input = document.getElementById('helpMagnetInput');
+      const retryBtn = document.getElementById('helpModalRetryBtn');
+      const hint = document.getElementById('helpUrlHint');
+      if (!input) return;
+
+      const normalized = normalizeHelpMagnetInput(input.value);
+      if (normalized !== input.value.trim()) {
+        input.value = normalized;
+      }
+
+      const inputValid = normalized.startsWith("magnet:?");
+      const hasAnyValid = inputValid || magnetLink.startsWith("magnet:?");
+
+      if (retryBtn) {
+        retryBtn.classList.toggle('hidden', !hasAnyValid);
+      }
+
+      if (hint) {
+        if (normalized && !inputValid) {
+          hint.textContent = "Cole um link válido começando com magnet:?";
+          hint.classList.add('warn');
+        } else {
+          hint.textContent = "";
+          hint.classList.remove('warn');
+        }
+      }
+    }
+
+    function copyHelpFullUrl() {
+      const input = document.getElementById('helpMagnetInput');
+      const val = input ? normalizeHelpMagnetInput(input.value) : '';
+      const suffix = val || (magnetLink.startsWith("magnet:?") ? magnetLink : "magnet:?xt=urn:btih:...");
+      copyRawValue(BASE_URL + suffix, 'helpCopyBtn');
+    }
+
+    function retryFromHelpModal() {
+      const input = document.getElementById('helpMagnetInput');
+      const raw = input ? normalizeHelpMagnetInput(input.value) : '';
+      const target = raw.startsWith("magnet:?") ? raw : magnetLink;
+      if (!target || !target.startsWith("magnet:?")) return;
+
+      const changed = target !== magnetLink;
+      magnetLink = target;
+      closeHelp();
+
+      if (changed) {
+        try {
+          window.history.replaceState(null, '', '#' + magnetLink);
+        } catch (e) {}
+        startRedirectFlow();
+      } else {
+        redirecionar();
+      }
+    }
+
     function showHelp(event) {
       if (event) event.preventDefault();
       const modal = document.getElementById('helpModal');
-      const retryBtn = document.getElementById('helpModalRetryBtn');
-      if (retryBtn) {
-        retryBtn.classList.toggle('hidden', !magnetLink.startsWith("magnet:?"));
+      const input = document.getElementById('helpMagnetInput');
+      if (input) {
+        input.value = magnetLink.startsWith("magnet:?") ? magnetLink : "";
       }
+      onHelpMagnetInput();
+
       if (modal) {
         modal.classList.add('active');
         modal.setAttribute('aria-hidden', 'false');
         document.body.style.overflow = 'hidden';
-        const closeBtn = document.getElementById('helpModalCloseBtn');
-        if (closeBtn) closeBtn.focus();
+        if (input && !input.value) {
+          input.focus();
+        } else {
+          const closeBtn = document.getElementById('helpModalCloseBtn');
+          if (closeBtn) closeBtn.focus();
+        }
       }
       return false;
     }
@@ -2177,6 +2307,32 @@
       statusContent.innerHTML = html;
     }
 
+    function startRedirectFlow() {
+      if (redirectTimerId) {
+        clearTimeout(redirectTimerId);
+        redirectTimerId = null;
+      }
+
+      updateStatusCard(
+        'Redirecionando...',
+        'Iniciando transferência para seu cliente de torrent.',
+        true,
+        false
+      );
+
+      redirecionar();
+
+      redirectTimerId = setTimeout(() => {
+        updateStatusCard(
+          'Redirecionamento Não Efetuado',
+          'O navegador não iniciou o cliente torrent automaticamente. Siga as instruções na barra lateral para configurar.',
+          false,
+          true
+        );
+        redirectTimerId = null;
+      }, 3000);
+    }
+
     function initApp() {
       try {
         magnetLink = decodeURIComponent(window.location.hash.substring(1));
@@ -2187,23 +2343,7 @@
       startMusic();
 
       if (magnetLink.startsWith("magnet:?")) {
-        updateStatusCard(
-          'Redirecionando...',
-          'Iniciando transferência para seu cliente de torrent.',
-          true,
-          false
-        );
-
-        redirecionar();
-
-        setTimeout(() => {
-          updateStatusCard(
-            'Redirecionamento Não Efetuado',
-            'O navegador não iniciou o cliente torrent automaticamente. Confira se há um aplicativo associado ao protocolo <code>magnet:</code> e tente novamente.',
-            false,
-            true
-          );
-        }, 3000);
+        startRedirectFlow();
       } else {
         updateStatusCard(
           'Pronto para Redirecionar',
